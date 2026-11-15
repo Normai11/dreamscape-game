@@ -8,8 +8,6 @@ const searchPath : String = "res://assets/roomGen/rooms/roomCFG/"
 
 @export var generateOnReady : bool = false
 @export var generationPosition : Vector2 = Vector2.ZERO
-@export var setSeed : bool = false
-@export var genSeed : int
 @export_group("Conditions")
 @export var doRegularCleanup : bool = false
 ## How many saferooms to generate before cleaning up old rooms.
@@ -18,7 +16,7 @@ const searchPath : String = "res://assets/roomGen/rooms/roomCFG/"
 @export var maxAttempts : int = 32
 @export var roomNum : int = 5
 
-var RNG : RandomNumberGenerator = RandomNumberGenerator.new()
+var RNG : RandomNumberGenerator
 var spaceState : PhysicsDirectSpaceState2D
 var drawFill : bool = false
 var genDirection : int = 1
@@ -35,9 +33,8 @@ var existentRoomList : Array[Room] = []
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	if setSeed:
-		RNG.seed = genSeed
 	
+	RNG = GameManager.RNG
 	spaceState = get_world_2d().direct_space_state
 	roomCFGlist = get_roomCFGs()
 	for room in roomCFGlist:
@@ -51,7 +48,6 @@ func _ready() -> void:
 func add_commands() -> void:
 	Console.add_command("generate_rooms", generate_rooms, [], 0, "Calls the RoomManager to start generating rooms")
 	Console.add_command("set_genPos", set_marker_pos, ["x", "y"], 2, "Sets the generation starting position")
-	Console.add_command("get_genSeed", get_seed, [], 0, "Gets the seed that this roomManager is using")
 
 func roll_room() -> RoomConfiguration:
 	if roomCFGlist:
@@ -188,9 +184,6 @@ func get_roomCFGs() -> Array[RoomConfiguration]:
 
 func set_marker_pos(x : String, y : String) -> void:
 	posMarker.global_position = Vector2(float(x), float(y))
-
-func get_seed() -> void:
-	Console.print_info("Seed is %d" % [RNG.seed])
 
 func _draw() -> void:
 	for i in drawshapelist:

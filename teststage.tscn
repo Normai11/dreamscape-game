@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b6tv7t6i0kcvv" path="res://assets/objects/destroyable.gd" id="9_ajrww"]
 [ext_resource type="Script" uid="uid://mdu5d745wduf" path="res://assets/objects/interactable.gd" id="10_cs2e6"]
 [ext_resource type="PackedScene" uid="uid://c8blscgo2mbk5" path="res://assets/objects/exit_hatch.tscn" id="11_cs2e6"]
+[ext_resource type="PackedScene" uid="uid://bevdr2d54pyyi" path="res://assets/objects/hazards/hazard_crusher.tscn" id="11_p73gb"]
 [ext_resource type="PackedScene" uid="uid://dfnj0pam7funi" path="res://assets/objects/multi_door.tscn" id="12_p73gb"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_fc3n8"]
@@ -82,7 +83,7 @@ trialInterval = 5
 roomNum = 30
 
 [node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
-position = Vector2(-471, 1097)
+position = Vector2(-403, 1111)
 doBonkPenalty = true
 
 [node name="advCamera" type="Camera2D" parent="." unique_id=1112012548 node_paths=PackedStringArray("cameraTarget")]
@@ -134,3 +135,21 @@ position = Vector2(-241, 514)
 [node name="multiDoor" parent="." unique_id=1640478881 instance=ExtResource("12_p73gb")]
 position = Vector2(-719, 514)
 doorType = 0
+
+[node name="hazardCrusher" parent="." unique_id=821697792 instance=ExtResource("11_p73gb")]
+position = Vector2(1492, -187)
+
+[node name="hazardCrusher2" parent="." unique_id=1901520502 instance=ExtResource("11_p73gb")]
+position = Vector2(1781, -187)
+
+[node name="hazardCrusher3" parent="." unique_id=965621785 instance=ExtResource("11_p73gb")]
+position = Vector2(2074, -187)
+
+[node name="hazardCrusher4" parent="." unique_id=208724219 instance=ExtResource("11_p73gb")]
+position = Vector2(2369, -187)
+
+[node name="hazardCrusher5" parent="." unique_id=1964633665 instance=ExtResource("11_p73gb")]
+position = Vector2(2658, -187)
+
+[node name="hazardCrusher6" parent="." unique_id=1749100424 instance=ExtResource("11_p73gb")]
+position = Vector2(2951, -187)

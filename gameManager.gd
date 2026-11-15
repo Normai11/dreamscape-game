@@ -7,10 +7,12 @@ var modFiles : Array[PackedScene] = [
 ]
 # Format is {Name : [Instance, Count, MaxStack]}
 var instantiatedModScenes : Dictionary[String, Array]
+var gameMods : Array[String] = []
 var scenePlayer : Player
 var sceneCanvas : CanvasLayer
 var sceneScreenies : SubViewport
 var isSaferoom : bool = false
+var RNG : RandomNumberGenerator = RandomNumberGenerator.new()
 
 func update_sceneVitals() -> void:
 	for node in get_tree().current_scene.get_children():
@@ -25,10 +27,13 @@ func update_sceneVitals() -> void:
 func _ready() -> void:
 	update_sceneVitals()
 	add_commands()
+	#Console.consoleSceneReload.connect(refresh_mods)
 
 func add_commands() -> void:
 	Console.add_command("set_fps", set_fps, ["int"], 1)
 	Console.add_command("add_mod", add_mod_console, ["String", "int"], 2)
+	Console.add_command("get_seed", get_seed, [], 0)
+	Console.add_command("refresh_mods", refresh_mods, [], 0)
 
 func saferoom_trigger(enter : bool) -> void:
 	isSaferoom = enter
@@ -53,12 +58,22 @@ func add_mod_console(mod : String, amt : String = "1") -> void:
 			var data : Array = instantiatedModScenes[enemy]
 			data[0]._mod_reset()
 
+func refresh_mods() -> void:
+	if !instantiatedModScenes.is_empty():
+		for mod in instantiatedModScenes:
+			instantiatedModScenes[mod][0].queue_free()
+		instantiatedModScenes.clear()
+	for mod in gameMods:
+		add_mod(mod)
+
 func add_mod(modName : String) -> void:
 	update_sceneVitals()
 	var fixedName : String = modName.to_lower()
 	
 	match fixedName:
 		"stoplyte", "lyte":
+			gameMods.append(modName)
+			
 			if !instantiatedModScenes.has("lyte"):
 				add_to_scene(modFiles[0])
 			else:
@@ -69,6 +84,7 @@ func add_mod(modName : String) -> void:
 					data[1] += 1
 					data[0].curStack = data[1]
 		"disco":
+			gameMods.append(modName)
 			if !instantiatedModScenes.has("disco"):
 				add_to_scene(modFiles[2])
 			else:
@@ -79,6 +95,7 @@ func add_mod(modName : String) -> void:
 					data[1] += 1
 					data[0].curStack = data[1]
 		"hex":
+			gameMods.append(modName)
 			if !instantiatedModScenes.has("hex"):
 				add_to_scene(modFiles[1])
 			else:
@@ -104,3 +121,6 @@ func add_to_scene(instance : PackedScene) -> void:
 				get_tree().current_scene.add_child.call_deferred(scene)
 			
 			instantiatedModScenes[dictKey] = [scene, 1, maxStack]
+
+func get_seed() -> void:
+	Console.print_info("Seed is %d" % [RNG.seed])

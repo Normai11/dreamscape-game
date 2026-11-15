@@ -1,4 +1,5 @@
 extends Node
+signal consoleSceneReload
 
 const CONSOLE_THEME : String = &"console/theme"
 const CONSOLE_SCALE : String = &"console/scale"
@@ -397,8 +398,11 @@ func _ready() -> void:
 	add_command("pause", pause, 0, 0, "Pauses node processing.")
 	add_command("unpause", unpause, 0, 0, "Unpauses node processing.")
 	add_command("exec", exec, 1, 1, "Execute a script.")
-	add_command("reload", get_tree().reload_current_scene, 0, 0, "Reloads current scene")
+	add_command("reload", reload, 0, 0, "Reloads current scene")
 
+func reload() -> void:
+	get_tree().reload_current_scene()
+	consoleSceneReload.emit()
 
 func _input(event : InputEvent) -> void:
 	if (event is InputEventKey):

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://k1php2ihsd34" path="res://assets/roomGen/room.gd" id="1_ntp23"]
 [ext_resource type="Script" uid="uid://b6tv7t6i0kcvv" path="res://assets/objects/destroyable.gd" id="2_o5afo"]
+[ext_resource type="PackedScene" uid="uid://bevdr2d54pyyi" path="res://assets/objects/hazards/hazard_crusher.tscn" id="3_u1kry"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yo0td"]
 size = Vector2(839, 888)
@@ -103,3 +104,6 @@ requiredStateName = "slam"
 position = Vector2(0, -51.5)
 shape = SubResource("RectangleShape2D_u1kry")
 debug_color = Color(0.8678633, 0.0005458027, 0.85710365, 0.41960785)
+
+[node name="hazardCrusher" parent="." unique_id=821697792 instance=ExtResource("3_u1kry")]
+position = Vector2(256, 436)

@@ -27,13 +27,14 @@ size = Vector2(75, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=692287280 node_paths=PackedStringArray("movingStates", "interactionStates")]
 collision_layer = 2
-collision_mask = 9
+collision_mask = 25
 floor_constant_speed = true
 floor_max_angle = 1.3089969
 floor_snap_length = 48.0
 script = ExtResource("1_7gujn")
 movingStates = [NodePath("StateMachine/Move"), NodePath("StateMachine/Slide"), NodePath("StateMachine/Dash"), NodePath("StateMachine/dashJump")]
 interactionStates = [NodePath("StateMachine/Idle"), NodePath("StateMachine/Move"), NodePath("StateMachine/Crouch"), NodePath("StateMachine/dashJump"), NodePath("StateMachine/Bonk"), NodePath("StateMachine/NOCLIP")]
+crouchTrackStartDur = 0.44
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=350339079]
 visible = false
