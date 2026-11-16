@@ -12,6 +12,10 @@ var playerReference : Player
 func _mod_reset() -> void:
 	print("%s reset" % dataName)
 
+func _mod_cleanup() -> void:
+	print("cleaned up %s" % dataName)
+	queue_free()
+
 func _saferoom(entered : bool) -> void:
 	if entered:
 		paused = true

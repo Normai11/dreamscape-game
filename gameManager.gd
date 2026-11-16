@@ -59,12 +59,17 @@ func add_mod_console(mod : String, amt : String = "1") -> void:
 			data[0]._mod_reset()
 
 func refresh_mods() -> void:
+	var staticArray = gameMods.duplicate()
+	gameMods.clear()
+	
 	if !instantiatedModScenes.is_empty():
 		for mod in instantiatedModScenes:
-			instantiatedModScenes[mod][0].queue_free()
+			if is_instance_valid(instantiatedModScenes[mod][0]):
+				instantiatedModScenes[mod][0]._mod_cleanup()
 		instantiatedModScenes.clear()
-	for mod in gameMods:
+	for mod in staticArray:
 		add_mod(mod)
+		#await get_tree().process_frame
 
 func add_mod(modName : String) -> void:
 	update_sceneVitals()

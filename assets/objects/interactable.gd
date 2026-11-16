@@ -1,5 +1,6 @@
 class_name Interactable
 extends Node2D
+signal interacted
 
 @export var interactPrompt : String = ""
 @export var oneshot : bool = false
@@ -10,6 +11,7 @@ func _interacted() -> void:
 	print("Object with prompt %s has been interacted!" % [interactPrompt])
 	if oneshot:
 		disable_object()
+	interacted.emit()
 
 func disable_object() -> void:
 	disabled = true

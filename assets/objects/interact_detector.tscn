@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b1obignffpc72"]
+
+[ext_resource type="Script" uid="uid://sbkkd6rou1tg" path="res://assets/objects/interact_detector.gd" id="1_dcdye"]
+
+[node name="oneshotDetector" type="Node2D" unique_id=435484215]
+script = ExtResource("1_dcdye")

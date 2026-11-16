@@ -5,7 +5,7 @@ extends ModifierEnemy
 
 @export var stackMultiplier : float = 1.11
 @export var appearInterval : float = 13.28
-@export var windowExpireTimer : float = 1.52
+@export var windowExpireTimer : float = 2.0
 @export var windowCount : int = 2
 @export var windowBounds : Vector4 = Vector4(130, 1012, 130, 512)
 
@@ -26,6 +26,10 @@ func _mod_reset() -> void:
 	curTimer = realAppearInterval
 	hexState = 0
 
+func _mod_cleanup() -> void:
+	_mod_reset()
+	super()
+
 func _saferoom(entered : bool) -> void:
 	super(entered)
 	if !windowChildren.is_empty():
@@ -34,6 +38,7 @@ func _saferoom(entered : bool) -> void:
 		windowChildren.clear()
 
 func _ready() -> void:
+	_mod_reset()
 	add_commands()
 
 func add_commands() -> void:

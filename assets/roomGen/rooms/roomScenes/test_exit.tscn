@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://k1php2ihsd34" path="res://assets/roomGen/room.gd" id="1_3tcea"]
 [ext_resource type="PackedScene" uid="uid://x1ub6tsavyb1" path="res://assets/components/flip_component.tscn" id="2_yie1j"]
 [ext_resource type="PackedScene" uid="uid://c8blscgo2mbk5" path="res://assets/objects/exit_hatch.tscn" id="3_yvifv"]
+[ext_resource type="PackedScene" uid="uid://b1obignffpc72" path="res://assets/objects/interact_detector.tscn" id="4_m8vcy"]
+[ext_resource type="PackedScene" uid="uid://cnpynrjrs8my1" path="res://assets/objects/trial_gate.tscn" id="5_dvgvs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yie1j"]
 size = Vector2(513, 276)
@@ -25,6 +27,9 @@ generationDetectArea = NodePath("genDetect")
 editorObjects = [NodePath("exit"), NodePath("enter")]
 linkObj = NodePath("exit")
 metadata/_custom_type_script = "uid://k1php2ihsd34"
+
+[node name="oneshotDetector" parent="." unique_id=145359579 node_paths=PackedStringArray("interactions") instance=ExtResource("4_m8vcy")]
+interactions = [NodePath("../exitHatch")]
 
 [node name="genDetect" type="Area2D" parent="." unique_id=546185320]
 position = Vector2(584, 255)
@@ -97,3 +102,8 @@ text = "this is the exit"
 
 [node name="exitHatch" parent="." unique_id=1054900612 instance=ExtResource("3_yvifv")]
 position = Vector2(462, 281)
+
+[node name="trialGate" parent="." unique_id=861080541 node_paths=PackedStringArray("triggers") instance=ExtResource("5_dvgvs")]
+position = Vector2(14, 277)
+triggers = [NodePath("../oneshotDetector")]
+inverse = true

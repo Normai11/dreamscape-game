@@ -83,5 +83,5 @@ func _beam_expire() -> void:
 		line.modulate.a = 1
 		tween.tween_property(line, "width", 0, 0.4)
 	
-	await tween.finished
-	queue_free()
+	#await tween.finished
+	#queue_free()

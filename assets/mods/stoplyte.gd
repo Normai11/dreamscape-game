@@ -32,6 +32,7 @@ func _mod_reset() -> void:
 	body.position = screenOrigin
 
 func _ready() -> void:
+	_mod_reset()
 	add_commands()
 
 func add_commands() -> void:

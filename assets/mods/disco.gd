@@ -20,18 +20,25 @@ var curState : int = 0
 var beamsFired : int = 0
 var stateTimer : float = 0.0
 var targetPos : float = 0.0
+var firedBeams : Array[Node2D] = []
 
 func _mod_reset() -> void:
 	super()
 	body.position = screenOrigin
-	stateTimer = realAppearInterval
 	targetPos = screenRange.y
 	realAppearInterval = appearInterval - (0.0 if curStack < 2 else curStack*stackMultiplier)
+	stateTimer = realAppearInterval
 	realFireCount = fireCount + (0 if curStack < 2 else curStack)
 	beamsFired = 0
 	curState = 0
+	kill_beams()
+
+func _mod_cleanup() -> void:
+	_mod_reset()
+	super()
 
 func _ready() -> void:
+	_mod_reset()
 	add_commands()
 
 func _process(delta: float) -> void:
@@ -47,6 +54,7 @@ func _process(delta: float) -> void:
 			if stateTimer <= 0:
 				stateTimer = dropDuration
 				curState = 1
+				kill_beams()
 		1:
 			#do dropping sequence or whatever
 			body.modulate.a = 1
@@ -99,7 +107,13 @@ func summon_beam() -> void:
 	spawn.beamAngle = randf_range(0.0, 350.0)
 	spawn.global_position = get_2D_position()
 	
+	firedBeams.append(spawn)
 	get_tree().current_scene.add_child(spawn)
+
+func kill_beams() -> void:
+	for shot in firedBeams:
+		shot.queue_free()
+	firedBeams.clear()
 
 func get_2D_position() -> Vector2:
 	var screenPos: Vector2 = body.get_global_transform_with_canvas().origin
