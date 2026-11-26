@@ -71,6 +71,7 @@ _data = {
 [node name="Disco" type="Node2D" unique_id=744629749]
 script = ExtResource("1_lbgwc")
 path = 2
+modAddons = Array[String](["discoBomb"])
 dataName = "disco"
 maxStack = 2
 

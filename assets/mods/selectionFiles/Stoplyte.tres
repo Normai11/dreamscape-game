@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://bpslcgyjacjh8"]
+
+[ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://assets/mods/modifierSelection.gd" id="1_ft2y8"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://assets/mods/modifierAtlas.png" id="1_tekti"]
+[ext_resource type="PackedScene" uid="uid://dyh4e6iwoox02" path="res://assets/mods/stoplyte.tscn" id="1_x7yvn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tekti"]
+atlas = ExtResource("1_tekti")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_ft2y8")
+modifierIcon = SubResource("AtlasTexture_tekti")
+titleLine = 6
+descriptionLine = 7
+instanceScene = ExtResource("1_x7yvn")
+instantiatePath = 2
+dataName = "lyte"
+maxStack = 3
+metadata/_custom_type_script = "uid://cayc5beuou1yo"

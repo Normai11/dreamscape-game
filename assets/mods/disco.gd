@@ -42,6 +42,7 @@ func _ready() -> void:
 	add_commands()
 
 func _process(delta: float) -> void:
+	super(delta)
 	if paused:
 		return
 	
@@ -73,7 +74,10 @@ func _process(delta: float) -> void:
 		3: # SHIFT state
 			if stateTimer <= 0:
 				stateTimer = fireCooldown/2
-				summon_beam()
+				if validMods.has("discoBomb") && beamsFired == realFireCount - 1:
+					summon_beam_bomb()
+				else:
+					summon_beam()
 				beamsFired += 1
 				curState = 4
 		4: # FIRE state
@@ -106,6 +110,18 @@ func summon_beam() -> void:
 	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
 	spawn.beamAngle = randf_range(0.0, 350.0)
 	spawn.global_position = get_2D_position()
+	
+	firedBeams.append(spawn)
+	get_tree().current_scene.add_child(spawn)
+
+func summon_beam_bomb() -> void:
+	var spawn = beam.instantiate()
+	
+	spawn.beamNumber = beamNumber
+	spawn.beamLength = beamLength
+	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
+	spawn.beamAngle = randf_range(0.0, 350.0)
+	spawn.global_position = playerReference.global_position
 	
 	firedBeams.append(spawn)
 	get_tree().current_scene.add_child(spawn)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://barrfowqcvbgr"]
+
+[ext_resource type="Script" uid="uid://cu67s00q86ofg" path="res://assets/objects/mod_terminal.gd" id="1_bawk0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc3n8"]
+size = Vector2(62, 42)
+
+[node name="modTerminal" type="Area2D" unique_id=1733532038]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_bawk0")
+interactPrompt = "Open Terminal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=210578859]
+shape = SubResource("RectangleShape2D_fc3n8")
+debug_color = Color(0, 0.7019608, 0.45490196, 0.41960785)

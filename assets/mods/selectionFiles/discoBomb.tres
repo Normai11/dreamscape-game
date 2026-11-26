@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://5y3o18qerplm"]
+
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://assets/mods/modifierAtlas.png" id="2_5jweu"]
+[ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://assets/mods/modifierSelection.gd" id="3_c06vi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duedj"]
+atlas = ExtResource("2_5jweu")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("3_c06vi")
+modifierIcon = SubResource("AtlasTexture_duedj")
+titleLine = 8
+descriptionLine = 9
+dataName = "discoBomb"
+metadata/_custom_type_script = "uid://cayc5beuou1yo"

@@ -39,6 +39,7 @@ func add_commands() -> void:
 	Console.add_command("set_stoplyte_timer", set_time, ["value"], 1, "Sets current phase timer")
 
 func _process(delta: float) -> void:
+	super(delta)
 	if paused:
 		return
 	phaseTimer -= delta

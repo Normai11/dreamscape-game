@@ -1,10 +1,12 @@
 extends Node
 
-var modFiles : Array[PackedScene] = [
-	preload("res://assets/mods/stoplyte.tscn"),
-	preload("res://assets/mods/hex.tscn"),
-	preload("res://assets/mods/disco.tscn"),
-]
+@onready var terminal = preload("res://menus/in-game/terminal_menu.tscn")
+
+const searchPath = "res://assets/mods/selectionFiles/"
+
+var modFiles : Array[ModifierSelection] = []
+# Format is {dataName : Index}
+var modIndexes : Dictionary[String, int] = {}
 # Format is {Name : [Instance, Count, MaxStack]}
 var instantiatedModScenes : Dictionary[String, Array]
 var gameMods : Array[String] = []
@@ -24,9 +26,23 @@ func update_sceneVitals() -> void:
 				if child is SubViewport:
 					sceneScreenies = child
 
+func get_modifier_selections() -> Array[ModifierSelection]:
+	var search := DirAccess.open(searchPath)
+	var files := search.get_files()
+	var returningArray : Array[ModifierSelection]
+	for file in files:
+		var loadCheck = load(searchPath + "/" + file)
+		if loadCheck is ModifierSelection:
+			modIndexes[loadCheck.dataName] = returningArray.size()
+			returningArray.append(loadCheck)
+		else:
+			loadCheck.free()
+	return returningArray
+
 func _ready() -> void:
 	update_sceneVitals()
 	add_commands()
+	modFiles = get_modifier_selections()
 	#Console.consoleSceneReload.connect(refresh_mods)
 
 func add_commands() -> void:
@@ -34,9 +50,11 @@ func add_commands() -> void:
 	Console.add_command("add_mod", add_mod_console, ["String", "int"], 2)
 	Console.add_command("get_seed", get_seed, [], 0)
 	Console.add_command("refresh_mods", refresh_mods, [], 0)
+	Console.add_command("terminal", test_terminal)
 
 func saferoom_trigger(enter : bool) -> void:
 	isSaferoom = enter
+	#refresh_mods()
 	for enemy in instantiatedModScenes:
 		var scene = instantiatedModScenes[enemy][0]
 		if scene is ModifierEnemy:
@@ -74,13 +92,12 @@ func refresh_mods() -> void:
 func add_mod(modName : String) -> void:
 	update_sceneVitals()
 	var fixedName : String = modName.to_lower()
+	gameMods.append(modName)
 	
 	match fixedName:
 		"stoplyte", "lyte":
-			gameMods.append(modName)
-			
 			if !instantiatedModScenes.has("lyte"):
-				add_to_scene(modFiles[0])
+				add_to_scene(modFiles[modIndexes["lyte"]])
 			else:
 				var data : Array = instantiatedModScenes["lyte"]
 				if data[1] >= data[2]:
@@ -89,9 +106,8 @@ func add_mod(modName : String) -> void:
 					data[1] += 1
 					data[0].curStack = data[1]
 		"disco":
-			gameMods.append(modName)
 			if !instantiatedModScenes.has("disco"):
-				add_to_scene(modFiles[2])
+				add_to_scene(modFiles[modIndexes["disco"]])
 			else:
 				var data : Array = instantiatedModScenes["disco"]
 				if data[1] >= data[2]:
@@ -100,9 +116,8 @@ func add_mod(modName : String) -> void:
 					data[1] += 1
 					data[0].curStack = data[1]
 		"hex":
-			gameMods.append(modName)
 			if !instantiatedModScenes.has("hex"):
-				add_to_scene(modFiles[1])
+				add_to_scene(modFiles[modIndexes["hex"]])
 			else:
 				var data : Array = instantiatedModScenes["hex"]
 				if data[1] >= data[2]:
@@ -111,13 +126,14 @@ func add_mod(modName : String) -> void:
 					data[1] += 1
 					data[0].curStack = data[1]
 
-func add_to_scene(instance : PackedScene) -> void:
-			var scene : ModifierEnemy = instance.instantiate()
-			var path : int = scene.path
-			var dictKey : String = scene.dataName
-			var maxStack : int = scene.maxStack
+func add_to_scene(instance : ModifierSelection) -> void:
+			var scene : ModifierEnemy = instance.instanceScene.instantiate()
+			var path : int = instance.instantiatePath
+			var dictKey : String = instance.dataName
+			var maxStack : int = instance.maxStack
 			
 			scene.playerReference = scenePlayer
+			scene.dataName = dictKey
 			if path == 1:
 				sceneCanvas.add_child.call_deferred(scene)
 			elif path == 2:
@@ -129,3 +145,9 @@ func add_to_scene(instance : PackedScene) -> void:
 
 func get_seed() -> void:
 	Console.print_info("Seed is %d" % [RNG.seed])
+
+func test_terminal() -> void:
+	update_sceneVitals()
+	var instance = terminal.instantiate()
+	
+	sceneCanvas.add_child.call_deferred(instance)

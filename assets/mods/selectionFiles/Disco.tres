@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://cgsx3xwlts30b"]
+
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://assets/mods/modifierAtlas.png" id="1_2xten"]
+[ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://assets/mods/modifierSelection.gd" id="1_jgknn"]
+[ext_resource type="PackedScene" uid="uid://bex28ilbukvxj" path="res://assets/mods/disco.tscn" id="1_lp1kp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xten"]
+atlas = ExtResource("1_2xten")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_jgknn")
+modifierIcon = SubResource("AtlasTexture_2xten")
+titleLine = 2
+descriptionLine = 3
+instanceScene = ExtResource("1_lp1kp")
+instantiatePath = 2
+dataName = "disco"
+maxStack = 2
+addons = Array[String](["discoBomb"])
+metadata/_custom_type_script = "uid://cayc5beuou1yo"

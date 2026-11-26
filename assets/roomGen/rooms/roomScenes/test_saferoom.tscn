@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://k1php2ihsd34" path="res://assets/roomGen/room.gd" id="1_w7ig0"]
 [ext_resource type="PackedScene" uid="uid://dfnj0pam7funi" path="res://assets/objects/multi_door.tscn" id="2_2ca62"]
+[ext_resource type="PackedScene" uid="uid://barrfowqcvbgr" path="res://assets/objects/mod_terminal.tscn" id="3_gcr2n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ftu6n"]
 size = Vector2(864, 466)
@@ -100,3 +101,6 @@ doorType = 1
 [node name="multiDoor2" parent="." unique_id=308627693 instance=ExtResource("2_2ca62")]
 position = Vector2(785, 61)
 doorType = 0
+
+[node name="modTerminal" parent="." unique_id=1733532038 instance=ExtResource("3_gcr2n")]
+position = Vector2(414, 259)

@@ -45,6 +45,7 @@ func add_commands() -> void:
 	Console.add_command("set_hex_timer", set_timer, ["float"], 1)
 
 func _process(delta: float) -> void:
+	super(delta)
 	if paused:
 		return
 	

@@ -13,6 +13,7 @@ config_version=5
 config/name="DREAMSCAPE"
 run/main_scene="uid://nwfll56cc7lp"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]
@@ -20,6 +21,10 @@ config/icon="res://icon.svg"
 Console="*uid://ouiu5xh1cs8n"
 DataStore="*uid://dcp3a6jrcnb0u"
 GameManager="*uid://cj41l0kitrwej"
+
+[display]
+
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
