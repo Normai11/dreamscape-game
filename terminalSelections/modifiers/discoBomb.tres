@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_x0c53"]
 [ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_5jweu"]
-[ext_resource type="Resource" uid="uid://cgsx3xwlts30b" path="res://terminalSelections/modifiers/Disco.tres" id="2_x0c53"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_brroh"]
 atlas = ExtResource("2_5jweu")
@@ -14,5 +13,5 @@ selectionIcon = SubResource("AtlasTexture_brroh")
 titleLine = 8
 descriptionLine = 9
 dataName = "discoBomb"
-dependencies = Array[ExtResource("1_x0c53")]([ExtResource("2_x0c53")])
+dependencies = Array[String](["disco"])
 metadata/_custom_type_script = "uid://cwrfy4b6phfrl"

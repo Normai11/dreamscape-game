@@ -28,6 +28,8 @@ func _ready() -> void:
 			button.associatedModSelection = item
 			button.isDisplay = true
 			container.add_child(button)
+		
+		container.add_theme_constant_override("separation", 5)
 		return
 	
 	if sandbox:
@@ -45,6 +47,7 @@ func _ready() -> void:
 
 func add_buttons_modifiers() -> void:
 	for mod in parentObject.terminalSelection:
+		print(mod)
 		var button : modifierButton = modbutton.instantiate()
 		button.associatedModSelection = mod
 		button._modSelected.connect(handle_modSelection_selected)
@@ -85,7 +88,7 @@ func confirm_selection() -> void:
 	cdTimer.start()
 	
 	if parentObject.shopOrder[parentObject.curShop] == 0:
-		GameManager.add_mod(selectedMod.associatedModSelection.dataName)
+		GameManager.add_mod(selectedMod.associatedModSelection)
 	else:
 		print("Upgrade add")
 	

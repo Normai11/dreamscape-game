@@ -81,10 +81,10 @@ position = Vector2(-529, 1157)
 generateOnReady = true
 cleanupInterval = 2
 trialInterval = 5
-roomNum = 12
+roomNum = 6
 
 [node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
-position = Vector2(-446, 1141)
+position = Vector2(-1967, 115)
 doBonkPenalty = true
 
 [node name="advCamera" type="Camera2D" parent="." unique_id=1112012548 node_paths=PackedStringArray("cameraTarget")]
@@ -157,4 +157,4 @@ position = Vector2(2951, -187)
 
 [node name="modTerminal" parent="." unique_id=1733532038 instance=ExtResource("12_aha85")]
 position = Vector2(-1921, 137)
-sandbox = true
+shopOrder = Array[int]([0, 0, 0, 0, 0, 0])

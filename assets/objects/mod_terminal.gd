@@ -22,13 +22,18 @@ func _ready() -> void:
 			shopOrder.append(1)
 
 func roll_mods() -> void:
-	var selected : TerminalSelection
+	#var selected : TerminalSelection
 	availableMods = GameManager.modFiles.duplicate()
 	terminalSelection.clear()
-	for shopSlot in clamp(availableMods.size(), 1, 4):
-		selected = availableMods[randi_range(0, availableMods.size() - 1)]
+	
+	var validMods = availableMods.filter(verify_selection)
+	validMods.shuffle()
+	
+	for slot in mini(validMods.size(), 4):
+		var selected = validMods[slot]
 		terminalSelection.append(selected)
-		availableMods.erase(selected)
+		print(slot)
+	print(terminalSelection)
 
 func roll_upgrades() -> void:
 	var selected : TerminalSelection
@@ -39,9 +44,23 @@ func roll_upgrades() -> void:
 		upgradeSelection.append(selected)
 		availableUpgrades.erase(selected)
 
-func verify_selection(selection : TerminalSelection) -> void:
-	if selection is ModifierSelection:
-		pass
+func verify_selection(selection : TerminalSelection) -> bool:
+	var isValid : bool = true
+	var getDataName : String = selection.dataName
+	var getDependencies : Array = selection.dependencies
+	
+	if !getDependencies.is_empty():
+		for mod in getDependencies:
+			if !GameManager.gameMods.has(mod):
+				isValid = false
+	
+	if GameManager.modTrack.has(getDataName):
+		var getArray : Array = GameManager.modTrack[getDataName]
+		
+		if getArray[0] >= selection.maxStack:
+			isValid = false
+	
+	return isValid
 
 func _interacted() -> void:
 	super()

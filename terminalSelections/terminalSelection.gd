@@ -10,4 +10,5 @@ extends Resource
 @export_category("Identity")
 @export var dataName : String
 @export var maxStack : int = 1
-@export var dependencies : Array[TerminalSelection]
+## Case-sensitive dataName
+@export var dependencies : Array[String]
