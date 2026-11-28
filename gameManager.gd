@@ -2,9 +2,11 @@ extends Node
 
 @onready var terminal = preload("res://menus/in-game/terminal_menu.tscn")
 
-const searchPath = "res://assets/mods/selectionFiles/"
+const searchPath = "res://terminalSelections/modifiers/"
+const searchPathUpgrade = "res://terminalSelections/upgrades/"
 
-var modFiles : Array[ModifierSelection] = []
+var modFiles : Array[TerminalSelection] = []
+var upgradeFiles : Array[TerminalSelection]
 # Format is {dataName : Index}
 var modIndexes : Dictionary[String, int] = {}
 # Format is {Name : [Instance, Count, MaxStack]}
@@ -26,13 +28,26 @@ func update_sceneVitals() -> void:
 				if child is SubViewport:
 					sceneScreenies = child
 
-func get_modifier_selections() -> Array[ModifierSelection]:
+func get_modifier_selections() -> Array[TerminalSelection]:
 	var search := DirAccess.open(searchPath)
 	var files := search.get_files()
-	var returningArray : Array[ModifierSelection]
+	var returningArray : Array[TerminalSelection]
 	for file in files:
 		var loadCheck = load(searchPath + "/" + file)
-		if loadCheck is ModifierSelection:
+		if loadCheck is TerminalSelection:
+			modIndexes[loadCheck.dataName] = returningArray.size()
+			returningArray.append(loadCheck)
+		else:
+			loadCheck.free()
+	return returningArray
+
+func get_upgrade_selections() -> Array[TerminalSelection]:
+	var search := DirAccess.open(searchPathUpgrade)
+	var files := search.get_files()
+	var returningArray : Array[TerminalSelection]
+	for file in files:
+		var loadCheck = load(searchPathUpgrade + "/" + file)
+		if loadCheck is TerminalSelection:
 			modIndexes[loadCheck.dataName] = returningArray.size()
 			returningArray.append(loadCheck)
 		else:
@@ -43,6 +58,7 @@ func _ready() -> void:
 	update_sceneVitals()
 	add_commands()
 	modFiles = get_modifier_selections()
+	upgradeFiles = get_upgrade_selections()
 	#Console.consoleSceneReload.connect(refresh_mods)
 
 func add_commands() -> void:
@@ -93,6 +109,8 @@ func add_mod(modName : String) -> void:
 	update_sceneVitals()
 	var fixedName : String = modName.to_lower()
 	gameMods.append(modName)
+	
+	
 	
 	match fixedName:
 		"stoplyte", "lyte":

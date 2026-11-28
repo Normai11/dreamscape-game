@@ -68,16 +68,15 @@ func _process(delta: float) -> void:
 					shift_position()
 					curState = 3
 				else:
+					if validMods.has("discoBomb"):
+						summon_beam_bomb()
 					stateTimer = realAppearInterval
 					beamsFired = 0
 					curState = 0
 		3: # SHIFT state
 			if stateTimer <= 0:
 				stateTimer = fireCooldown/2
-				if validMods.has("discoBomb") && beamsFired == realFireCount - 1:
-					summon_beam_bomb()
-				else:
-					summon_beam()
+				summon_beam()
 				beamsFired += 1
 				curState = 4
 		4: # FIRE state
@@ -121,6 +120,7 @@ func summon_beam_bomb() -> void:
 	spawn.beamLength = beamLength
 	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
 	spawn.beamAngle = randf_range(0.0, 350.0)
+	spawn.expireTimer = 1.0
 	spawn.global_position = playerReference.global_position
 	
 	firedBeams.append(spawn)

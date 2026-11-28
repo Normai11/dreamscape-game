@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cephkopwj2v4n"]
 
-[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://assets/mods/modifierAtlas.png" id="1_ghtql"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="1_ghtql"]
 [ext_resource type="Script" uid="uid://bsvihknorsy7d" path="res://menus/in-game/mod_select_button.gd" id="1_yq3qe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yq3qe"]
@@ -20,8 +20,10 @@ atlas = ExtResource("1_ghtql")
 region = Rect2(0, 0, 400, 400)
 
 [node name="modSelection" type="Button" unique_id=1051641233]
+custom_minimum_size = Vector2(600, 100)
 offset_right = 600.0
 offset_bottom = 100.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_yq3qe")
 script = ExtResource("1_yq3qe")
 

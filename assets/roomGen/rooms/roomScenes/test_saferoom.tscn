@@ -104,3 +104,4 @@ doorType = 0
 
 [node name="modTerminal" parent="." unique_id=1733532038 instance=ExtResource("3_gcr2n")]
 position = Vector2(414, 259)
+shopOrder = Array[int]([0, 0, 1])

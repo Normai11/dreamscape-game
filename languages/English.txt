@@ -1,0 +1,12 @@
+No line defined!
+English
+Disco
+Fires beams of light. Avoid being caught in trails.
+Hex
+Obstructs vision with windows. Close them before they backfire.
+Stoplyte
+Descends from the top of your screen. Stop all movement when it flashes red.
+Shine Bright
+Disco summons a beam on top of the player after attacking.
+Reroll
+%s Left.

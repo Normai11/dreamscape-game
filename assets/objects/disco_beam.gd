@@ -1,5 +1,8 @@
 extends Node2D
 
+@onready var timer : Timer = $Timer
+
+@export var expireTimer : float = 0.7
 @export var beamNumber : int = 3
 @export var beamLength : float = 2500.0
 @export var beamThickness : float = 15.0
@@ -26,6 +29,9 @@ func _ready() -> void:
 	create_beams()
 	
 	tween.tween_property(self, "rotation_degrees", beamAngle, 1.2)
+	
+	timer.wait_time = expireTimer
+	timer.start()
 
 func _process(delta: float) -> void:
 	lingerTimer -= delta

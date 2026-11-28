@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://t2cv7d7l21hk"]
+
+[ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://terminalSelections/modifierSelection.gd" id="1_be3oi"]
+[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_e5xgg"]
+[ext_resource type="PackedScene" uid="uid://cc7bb2kvpbygt" path="res://assets/mods/hex.tscn" id="1_hq54i"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tnwc7"]
+load_path = "res://.godot/imported/modifierAtlas.png-f73fe4ba88de28214c41934d52fe7465.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k600n"]
+atlas = SubResource("CompressedTexture2D_tnwc7")
+region = Rect2(400, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_be3oi")
+instanceScene = ExtResource("1_hq54i")
+instantiatePath = 1
+selectionIcon = SubResource("AtlasTexture_k600n")
+titleLine = 4
+descriptionLine = 5
+dataName = "hex"
+maxStack = 2
+metadata/_custom_type_script = "uid://cayc5beuou1yo"

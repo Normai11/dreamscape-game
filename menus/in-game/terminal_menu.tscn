@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://cskj05bgr6yhh"]
 
 [ext_resource type="Script" uid="uid://bonq0mm80k2g7" path="res://menus/in-game/terminal_menu.gd" id="1_oklgs"]
-[ext_resource type="PackedScene" uid="uid://cephkopwj2v4n" path="res://menus/in-game/modSelectButton.tscn" id="2_n7lcx"]
-[ext_resource type="Resource" uid="uid://cgsx3xwlts30b" path="res://assets/mods/selectionFiles/Disco.tres" id="3_q03sc"]
-[ext_resource type="Resource" uid="uid://5y3o18qerplm" path="res://assets/mods/selectionFiles/discoBomb.tres" id="4_03n6i"]
-[ext_resource type="Resource" uid="uid://t2cv7d7l21hk" path="res://assets/mods/selectionFiles/Hex.tres" id="5_nk3xx"]
-[ext_resource type="Resource" uid="uid://bpslcgyjacjh8" path="res://assets/mods/selectionFiles/Stoplyte.tres" id="6_v60vi"]
 
 [node name="terminalMenu" type="Control" unique_id=1435308737]
 layout_mode = 3
@@ -15,6 +10,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_oklgs")
+
+[node name="switchCooldown" type="Timer" parent="." unique_id=151616235]
+one_shot = true
 
 [node name="debugKillMenu" type="Button" parent="." unique_id=950632727]
 layout_mode = 1
@@ -31,6 +29,21 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "kill"
 
+[node name="confirm" type="Button" parent="." unique_id=1904627969]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 339.0
+offset_top = -26.0
+offset_right = 512.5
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "confirm selection"
+
 [node name="Label" type="Label" parent="." unique_id=734645524]
 layout_mode = 0
 offset_left = 688.0
@@ -38,40 +51,16 @@ offset_top = 1.0
 offset_right = 728.0
 offset_bottom = 24.0
 
-[node name="modSelection" parent="." unique_id=1051641233 instance=ExtResource("2_n7lcx")]
-layout_mode = 0
-offset_left = 73.0
-offset_top = 44.0
-offset_right = 673.0
-offset_bottom = 144.0
-associatedModSelection = ExtResource("3_q03sc")
+[node name="modContainer" type="VBoxContainer" parent="." unique_id=782405852]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_right = 693.0
+grow_vertical = 2
+theme_override_constants/separation = 48
+alignment = 1
 
-[node name="modSelection2" parent="." unique_id=534444871 instance=ExtResource("2_n7lcx")]
-layout_mode = 0
-offset_left = 73.0
-offset_top = 196.0
-offset_right = 673.0
-offset_bottom = 296.0
-associatedModSelection = ExtResource("4_03n6i")
-
-[node name="modSelection3" parent="." unique_id=827250296 instance=ExtResource("2_n7lcx")]
-layout_mode = 0
-offset_left = 73.0
-offset_top = 342.0
-offset_right = 673.0
-offset_bottom = 442.0
-associatedModSelection = ExtResource("5_nk3xx")
-
-[node name="modSelection4" parent="." unique_id=1290355519 instance=ExtResource("2_n7lcx")]
-layout_mode = 0
-offset_left = 73.0
-offset_top = 488.0
-offset_right = 673.0
-offset_bottom = 588.0
-associatedModSelection = ExtResource("6_v60vi")
-
+[connection signal="timeout" from="switchCooldown" to="." method="switch_shop"]
 [connection signal="pressed" from="debugKillMenu" to="." method="_on_button_4_pressed"]
-[connection signal="_modSelected" from="modSelection" to="." method="handle_modSelection_selected"]
-[connection signal="_modSelected" from="modSelection2" to="." method="handle_modSelection_selected"]
-[connection signal="_modSelected" from="modSelection3" to="." method="handle_modSelection_selected"]
-[connection signal="_modSelected" from="modSelection4" to="." method="handle_modSelection_selected"]
+[connection signal="pressed" from="confirm" to="." method="confirm_selection"]

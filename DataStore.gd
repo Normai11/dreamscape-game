@@ -13,7 +13,7 @@ func _ready() -> void:
 
 func load_lang() -> Array:
 	var array : Array = []
-	var file := FileAccess.open("res://languages/language.csv", FileAccess.READ)
+	var file := FileAccess.open("res://languages/English.txt", FileAccess.READ)
 	
 	if file == null:
 		printerr("Language file does not exist!!!!!")

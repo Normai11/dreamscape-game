@@ -9,6 +9,7 @@ size = Vector2(62, 42)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_bawk0")
+shopOrder = Array[int]([0, 0])
 interactPrompt = "Open Terminal"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=210578859]
