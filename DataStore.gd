@@ -21,7 +21,7 @@ func load_lang() -> Array:
 	
 	while not file.eof_reached():
 		var line = file.get_line()
-		array.append(line.split(","))
+		array.append(line.split("&&&"))
 	
 	file.close()
 	

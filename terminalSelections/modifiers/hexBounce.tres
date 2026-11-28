@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TerminalSelection" format=3 uid="uid://dan13osdwngm8"]
+
+[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_srbeh"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_mtiu4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lq3bn"]
+atlas = ExtResource("2_mtiu4")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_srbeh")
+selectionIcon = SubResource("AtlasTexture_lq3bn")
+titleLine = 12
+descriptionLine = 13
+dataName = "hexBounce"
+dependencies = Array[String](["hex"])
+metadata/_custom_type_script = "uid://cwrfy4b6phfrl"

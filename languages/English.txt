@@ -1,12 +1,16 @@
 No line defined!
 English
 Disco
-Fires beams of light. Avoid being caught in trails.
+Fires [color=red]beams of light[/color]. Avoid being caught in trails.
 Hex
-Obstructs vision with windows. Close them before they backfire.
+Obstructs vision with windows. Close them before they [color=red]backfire[/color].
 Stoplyte
-Descends from the top of your screen. Stop all movement when it flashes red.
+Descends from the top of your screen. [color=red]Stop all movement[/color] when it flashes red.
 Shine Bright
-Disco summons a beam on top of the player after attacking.
+Disco shines an [color=red]extra beam on top of the player[/color] after attacking.
+Lightshow
+Disco gains an [color=yellow]additional ray of light[/color] per attack, up to 6.
+Screensaver
+Hex's windows [color=yellow]slide across the screen[/color]. Hitting a corner does [color=purple]Something[/color].
 Reroll
 %s Left.

@@ -14,6 +14,7 @@ extends ModifierEnemy
 @export var beamLength : float = 2500.0
 @export var shiftDir : int = 1
 
+var realBeamNumber : int = 4
 var realFireCount : int = 3
 var realAppearInterval : float = 20.37
 var curState : int = 0
@@ -24,6 +25,10 @@ var firedBeams : Array[Node2D] = []
 
 func _mod_reset() -> void:
 	super()
+	
+	if GameManager.modTrack.has("discoAdd"):
+		realBeamNumber = beamNumber + GameManager.modTrack["discoAdd"][0]
+	
 	body.position = screenOrigin
 	targetPos = screenRange.y
 	realAppearInterval = appearInterval - (0.0 if curStack < 2 else curStack*stackMultiplier)
@@ -68,7 +73,7 @@ func _process(delta: float) -> void:
 					shift_position()
 					curState = 3
 				else:
-					if validMods.has("discoBomb"):
+					if GameManager.modTrack.has("discoAdd"):
 						summon_beam_bomb()
 					stateTimer = realAppearInterval
 					beamsFired = 0
@@ -104,7 +109,7 @@ func shift_position(customX : float = -1000.0) -> void:
 func summon_beam() -> void:
 	var spawn = beam.instantiate()
 	
-	spawn.beamNumber = beamNumber
+	spawn.beamNumber = realBeamNumber
 	spawn.beamLength = beamLength
 	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
 	spawn.beamAngle = randf_range(0.0, 350.0)
@@ -116,7 +121,7 @@ func summon_beam() -> void:
 func summon_beam_bomb() -> void:
 	var spawn = beam.instantiate()
 	
-	spawn.beamNumber = beamNumber
+	spawn.beamNumber = realBeamNumber
 	spawn.beamLength = beamLength
 	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
 	spawn.beamAngle = randf_range(0.0, 350.0)

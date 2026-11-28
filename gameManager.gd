@@ -107,7 +107,8 @@ func refresh_mods() -> void:
 		modTrack.clear()
 	
 	for mod in staticDict:
-		add_mod(staticDict[mod][3])
+		for repeat in staticDict[mod][0]:
+			add_mod(staticDict[mod][3])
 	
 	#if !instantiatedModScenes.is_empty():
 		#for mod in instantiatedModScenes:

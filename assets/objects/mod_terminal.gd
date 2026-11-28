@@ -32,8 +32,6 @@ func roll_mods() -> void:
 	for slot in mini(validMods.size(), 4):
 		var selected = validMods[slot]
 		terminalSelection.append(selected)
-		print(slot)
-	print(terminalSelection)
 
 func roll_upgrades() -> void:
 	var selected : TerminalSelection

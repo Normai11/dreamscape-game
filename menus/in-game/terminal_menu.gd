@@ -47,7 +47,6 @@ func _ready() -> void:
 
 func add_buttons_modifiers() -> void:
 	for mod in parentObject.terminalSelection:
-		print(mod)
 		var button : modifierButton = modbutton.instantiate()
 		button.associatedModSelection = mod
 		button._modSelected.connect(handle_modSelection_selected)
@@ -67,6 +66,7 @@ func _process(_delta: float) -> void:
 		if selectedMod != obj:
 			obj.position.x = lerp(obj.position.x, 48.0, 0.3)
 	if selectedMod:
+		
 		selectedMod.position.x = lerp(selectedMod.position.x, selectedOrigin.x + 50, 0.3)
 
 func handle_modSelection_selected(object : modifierButton) -> void:
