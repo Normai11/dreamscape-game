@@ -31,9 +31,9 @@ func _mod_reset() -> void:
 	
 	body.position = screenOrigin
 	targetPos = screenRange.y
-	realAppearInterval = appearInterval - (0.0 if curStack < 2 else curStack*stackMultiplier)
+	realAppearInterval = appearInterval - ((curStack - 1) * stackMultiplier)
 	stateTimer = realAppearInterval
-	realFireCount = fireCount + (0 if curStack < 2 else curStack)
+	realFireCount = fireCount + (curStack - 1)
 	beamsFired = 0
 	curState = 0
 	kill_beams()
@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 					shift_position()
 					curState = 3
 				else:
-					if GameManager.modTrack.has("discoAdd"):
+					if GameManager.modTrack.has("discoBomb"):
 						summon_beam_bomb()
 					stateTimer = realAppearInterval
 					beamsFired = 0

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://8j5rfrjsg4h4"]
+
+[ext_resource type="PackedScene" uid="uid://b16f54sp7oews" path="res://assets/mods/sharpshooter.tscn" id="1_4s835"]
+[ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://terminalSelections/modifierSelection.gd" id="2_8a3fd"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_by08f"]
+load_path = "res://.godot/imported/modifierAtlas.png-f73fe4ba88de28214c41934d52fe7465.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8a3fd"]
+atlas = SubResource("CompressedTexture2D_by08f")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("2_8a3fd")
+instanceScene = ExtResource("1_4s835")
+instantiatePath = 1
+selectionIcon = SubResource("AtlasTexture_8a3fd")
+titleLine = 20
+descriptionLine = 21
+dataName = "snapshot"
+maxStack = 3
+metadata/_custom_type_script = "uid://cayc5beuou1yo"

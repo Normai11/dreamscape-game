@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cnpynrjrs8my1" path="res://assets/objects/trial_gate.tscn" id="3_8mmva"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h11j3"]
+resource_local_to_scene = true
 size = Vector2(755, 319)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8mmva"]

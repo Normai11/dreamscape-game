@@ -25,7 +25,7 @@ var lightPhase : int = 0
 
 func _mod_reset() -> void:
 	super()
-	realAppearInterval = appearInterval - (0.0 if curStack < 2 else curStack*stackMultiplier)
+	realAppearInterval = appearInterval - ((curStack - 1) * stackMultiplier)
 	phaseTimer = realAppearInterval
 	lightPhase = 0
 	anims.play("RESET")

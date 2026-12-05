@@ -10,7 +10,7 @@ func physics_update(delta) -> void:
 	var moveSpeed : float = (player.baseSpeed if !Input.is_action_pressed("sprint") else player.baseSprint)
 	var velocityWeight : float = delta * (player.acceleration if player.get_input() else player.deceleration) * (player.airMultiplier if !player.is_on_floor() else 1.0)
 	
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	if Input.is_action_just_pressed("jump"):
 		jump()
 	if !Input.is_action_pressed("jump") && !player.is_on_floor():

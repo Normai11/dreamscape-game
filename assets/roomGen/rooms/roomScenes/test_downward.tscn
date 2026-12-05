@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://k1php2ihsd34" path="res://assets/roomGen/room.gd" id="1_4iu0x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_th4b7"]
+resource_local_to_scene = true
 size = Vector2(1112, 335)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_08bpb"]

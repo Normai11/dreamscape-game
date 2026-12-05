@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://3dmbjkj6aehq"]
+
+[ext_resource type="Script" uid="uid://dikn217rd7tlv" path="res://assets/objects/shooter_bullet.gd" id="1_78klj"]
+[ext_resource type="Texture2D" uid="uid://dgmev5xn1mxjv" path="res://assets/objects/hazards/crusherWarning.png" id="2_vi6kj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aha85"]
+size = Vector2(170, 170)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc3n8"]
+atlas = ExtResource("2_vi6kj")
+region = Rect2(0, 0, 300, 300)
+
+[node name="shooterBullet" type="Area2D" unique_id=223113097]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_78klj")
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=2126257325]
+visible = false
+shape = SubResource("RectangleShape2D_aha85")
+debug_color = Color(0.70196074, 0, 0, 0.41960785)
+
+[node name="warn" type="TextureRect" parent="." unique_id=716202867]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -70.0
+offset_right = 70.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(70, 70)
+texture = SubResource("AtlasTexture_fc3n8")
+expand_mode = 1

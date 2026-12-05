@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://bpslcgyjacjh8"]
 
 [ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://terminalSelections/modifierSelection.gd" id="1_ft2y8"]
-[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_sdyv0"]
 [ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="1_tekti"]
 [ext_resource type="PackedScene" uid="uid://dyh4e6iwoox02" path="res://assets/mods/stoplyte.tscn" id="1_x7yvn"]
 

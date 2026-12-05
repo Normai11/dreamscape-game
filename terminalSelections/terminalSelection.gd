@@ -10,5 +10,8 @@ extends Resource
 @export_category("Identity")
 @export var dataName : String
 @export var maxStack : int = 1
+@export var minLevel : int = 0
 ## Case-sensitive dataName
 @export var dependencies : Array[String]
+## Case-sensitive dataName
+@export var exclusiveWith : Array[String]

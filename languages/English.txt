@@ -7,10 +7,26 @@ Obstructs vision with windows. Close them before they [color=red]backfire[/color
 Stoplyte
 Descends from the top of your screen. [color=red]Stop all movement[/color] when it flashes red.
 Shine Bright
-Disco shines an [color=red]extra beam on top of the player[/color] after attacking.
+Disco shines an [color=red]extra beam on top of the player[/color] after attacking. This beam takes [color=gold]longer to expire[/color].
 Lightshow
-Disco gains an [color=yellow]additional ray of light[/color] per attack, up to 6.
+Disco gains an [color=gold]additional ray of light[/color] per attack, up to 6.
 Screensaver
-Hex's windows [color=yellow]slide across the screen[/color]. Hitting a corner does [color=purple]Something[/color].
+Hex's windows [color=gold]slide across the screen[/color]. Hitting a corner does [color=purple]Something[/color].
+Prosperity
+Hex will now open a [color=gold]marked window[/color]. Closing the window or letting it run will summon Flora. [color=red]Keep moving[/color] to let it prosper.
+Hijack
+Hibernates in rooms. [color=gold]Leaving the room[/color] when she wakes will cause her to vanish.
+Stargazer
+Appears on the screen with a prompt. [color=red]Obey it's commands[/color] before it grows impatient.
+Snapshot
+Points itself toward your position. Don't be inside the frame.
+Panorama
+Snapshot's frame becomes wider. [color=pink]Exclusive with Panorama[/color]
+Portrait
+Snapshot's frame becomes taller. [color=pink]Exclusive with Portrait[/color]
+Photobomb
+After taking the first picture, Snapshot shoots a second, smaller frame in a shorter timeframe.
+hex swipe upgrade
+Hex windows now detect held clicks. Swiping across open windows while holding M1 closes them.
 Reroll
 %s Left.

@@ -80,6 +80,7 @@ func confirm_selection() -> void:
 	modQueue.append(selectedMod.associatedModSelection.dataName)
 	debugaddline(selectedMod.associatedModSelection.dataName)
 	parentObject.selectedItems.append(selectedMod.associatedModSelection)
+	selectedMod.position.x = 48.0
 	
 	for obj in modList:
 		if selectedMod != obj:
@@ -87,10 +88,8 @@ func confirm_selection() -> void:
 	modList.clear()
 	cdTimer.start()
 	
-	if parentObject.shopOrder[parentObject.curShop] == 0:
-		GameManager.add_mod(selectedMod.associatedModSelection)
-	else:
-		print("Upgrade add")
+	#if parentObject.shopOrder[parentObject.curShop] == 0:
+	GameManager.add_mod(selectedMod.associatedModSelection)
 	
 	parentObject.curShop += 1
 

@@ -11,7 +11,7 @@ func physics_update(delta) -> void:
 		player.curCoyote = player.coyoteFrames
 		player.abilityUsed = false
 	
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	player.velocity.x = lerp(player.velocity.x, 0.0, player.deceleration * (player.airMultiplier if !player.is_on_floor() else 1.0) * delta)
 	if Input.is_action_just_pressed("jump"):
 		jump()

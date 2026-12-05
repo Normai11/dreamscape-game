@@ -15,6 +15,14 @@ const searchPath : String = "res://assets/roomGen/rooms/roomCFG/"
 @export var trialInterval : int = 14
 @export var maxAttempts : int = 32
 @export var roomNum : int = 5
+@export_group("Overclock Punishment")
+@export var punishmentPurgePercent : float = 0.4
+@export var punishmentActive : bool = false
+@export var punishmentInterval : int = 2
+@export var decayTime : float = 1.96
+var punishmentTimer : float = 0.0
+var punishmentPurge : bool = true
+var purgeDecayTime : float = 3.0
 
 var RNG : RandomNumberGenerator
 var spaceState : PhysicsDirectSpaceState2D
@@ -35,6 +43,7 @@ func _ready() -> void:
 		return
 	
 	RNG = GameManager.RNG
+	GameManager.roomManager = self
 	spaceState = get_world_2d().direct_space_state
 	roomCFGlist = get_roomCFGs()
 	for room in roomCFGlist:
@@ -45,9 +54,39 @@ func _ready() -> void:
 	if generateOnReady:
 		generate_rooms()
 
+func _physics_process(delta: float) -> void:
+	if punishmentActive:
+		punishmentTimer += delta
+		
+		if punishmentTimer >= (purgeDecayTime if punishmentPurge else decayTime) && instantiatedRoomList.size() > 5:
+			var wiped : Array[Room]
+			punishmentTimer = 0.0
+			
+			for wipe in (roundi(instantiatedRoomList.size()*punishmentPurgePercent) if punishmentPurge else punishmentInterval):
+				if is_instance_valid(instantiatedRoomList[wipe]):
+					wiped.append(instantiatedRoomList[wipe])
+					instantiatedRoomList[wipe].wipe_punish()
+			
+			for killed in wiped:
+				instantiatedRoomList.erase(killed)
+			
+			if punishmentPurge: punishmentPurge = false
+
 func add_commands() -> void:
 	Console.add_command("generate_rooms", generate_rooms, [], 0, "Calls the RoomManager to start generating rooms")
 	Console.add_command("set_genPos", set_marker_pos, ["x", "y"], 2, "Sets the generation starting position")
+	Console.add_command("activate_punishment", begin_punishment)
+
+func begin_punishment() -> void:
+	for room in instantiatedRoomList:
+		room.prep_time_punishment()
+	
+	punishmentTimer = 0.0
+	punishmentPurge = true
+	punishmentActive = true
+
+func end_punishment() -> void:
+	punishmentActive = false
 
 func roll_room() -> RoomConfiguration:
 	if roomCFGlist:
@@ -116,12 +155,20 @@ func cleanup_room_areas() -> void:
 		room.free_generation_object()
 
 func cleanup_old_rooms() -> void:
+	var killQueue : Array[Room]
+	
 	if instantiatedRoomList:
 		for room in instantiatedRoomList:
-			room.cleanupOrder -= 1
-			if room.cleanupOrder <= 0:
-				instantiatedRoomList.erase(room)
-				room.queue_free()
+			if !is_instance_valid(room):
+				killQueue.append(room)
+			else:
+				room.cleanupOrder -= 1
+				if room.cleanupOrder <= 0:
+					killQueue.append(room)
+					room.wipe()
+	
+	for room in killQueue:
+		instantiatedRoomList.erase(room)
 
 func set_query_data(roomReference : RoomConfiguration, calculated : Vector2) -> PhysicsShapeQueryParameters2D:
 	var query : PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
@@ -151,7 +198,11 @@ func calculate_final_pos(roomReference : RoomConfiguration) -> Vector2:
 func place_room(data : RoomConfiguration) -> void:
 	var instance : Room = data.roomScene.instantiate()
 	instance.global_position = posMarker.position - data.roomEnterPosition# * genDirection
-	instance.cleanupOrder = cleanupInterval
+	if data.roomType == 3:
+		instance.cleanupOrder = 5
+	else:
+		instance.cleanupOrder = cleanupInterval
+	
 	if genDirection == -1:
 		instance.scale.x = -1
 	add_child(instance)

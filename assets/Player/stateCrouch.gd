@@ -22,7 +22,7 @@ func physics_update(delta) -> void:
 	if player.get_input():
 		trackStartTime = 0.0
 	
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	if Input.is_action_just_pressed("jump"):
 		jump()
 	if !Input.is_action_pressed("jump") && !player.is_on_floor():

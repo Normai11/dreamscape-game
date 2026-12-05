@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://b1bjsds4taxrm" path="res://assets/Player/stateBonk.gd" id="10_7a8rx"]
 [ext_resource type="Script" uid="uid://celpqp34w3ang" path="res://assets/Player/stateNoclip.gd" id="10_imw2v"]
 [ext_resource type="Texture2D" uid="uid://dfredcsrpo4jo" path="res://placeholders/player_texturesRenderTest.png" id="12_ty0rd"]
+[ext_resource type="Script" uid="uid://cf0hmnpo146eq" path="res://assets/statusEffects/effectManager.gd" id="14_2p6bb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_674bt"]
 radius = 14.0
@@ -154,3 +155,6 @@ metadata/_custom_type_script = "uid://bpw16dd11n7qd"
 [node name="NOCLIP" type="Node" parent="StateMachine" unique_id=1131978549]
 script = ExtResource("10_imw2v")
 metadata/_custom_type_script = "uid://bpw16dd11n7qd"
+
+[node name="EffectManager" type="Node" parent="." unique_id=1998018567]
+script = ExtResource("14_2p6bb")

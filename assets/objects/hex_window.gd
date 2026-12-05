@@ -16,11 +16,16 @@ const baseWindowSize : float = 400.0
 @export var shrinkCurve : Curve
 @export var expireTime : float = 1.0
 @export var windowRatio : ratios = ratios.ONE_TO_ONE
+@export var shakeRange : float = 15.0
+@export var shakeInterval : float = 0.3333
+@export var isFlora : bool = false
 
+var shakeTimer : float = 0.0
 var windowIndex : int = 0
 var curTimer : float = 0.0
 var mouseOver : bool = false
 var closed : bool = false
+var origin : Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	visual.mouse_entered.connect(set_mouseOver.bind(true))
@@ -41,20 +46,31 @@ func _ready() -> void:
 			#pivot_offset_ratio = Vector2(1, 1)
 	visual.position = -Vector2(visual.size.x, visual.size.y)/2
 	visual.pivot_offset = visual.size/2
-
-func _process(_delta: float) -> void:
-	#curTimer += delta
+	origin = visual.position
 	
-	if shrinkCurve:
-		var time = clamp(curTimer / expireTime, 0.0, 1.0)
-		var curveValue = shrinkCurve.sample(time)
-		#print(curveValue)
-		scale = Vector2.ONE * curveValue
+	if isFlora:
+		modulate = Color("ff52c4")
+
+func _process(delta: float) -> void:
+	shakeTimer += delta
+	if shakeTimer >= 0.3:
+		shakeTimer = 0.0
+		visual.position = origin + Vector2(randf_range(-shakeRange, shakeRange), randf_range(-shakeRange, shakeRange))
+	
+	#if shrinkCurve:
+		#var time = clamp(curTimer / expireTime, 0.0, 1.0)
+		#var curveValue = shrinkCurve.sample(time)
+		##print(curveValue)
+		#scale = Vector2.ONE * curveValue
 	
 	#if curTimer >= expireTime:
 		#close(false)
+	
 	if !closed:
-		if (mouseOver && Input.is_action_just_pressed("LMB")):
+		if GameManager.gameMods.has("hexSwipe"):
+			if mouseOver && Input.is_action_pressed("LMB"):
+				closeWindow.emit(self)
+		elif (mouseOver && Input.is_action_just_pressed("LMB")):
 			closeWindow.emit(self)
 
 func set_mouseOver(value : bool) -> void:

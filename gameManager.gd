@@ -2,6 +2,10 @@ extends Node
 
 @onready var terminal = preload("res://menus/in-game/terminal_menu.tscn")
 
+@export var roomManager : RoomManager
+@export var levelTimer : float = 120.0
+var curTimer : float = 120.0
+
 const searchPath = "res://terminalSelections/modifiers/"
 const searchPathUpgrade = "res://terminalSelections/upgrades/"
 
@@ -59,6 +63,13 @@ func _ready() -> void:
 	upgradeFiles = get_upgrade_selections()
 	#Console.consoleSceneReload.connect(refresh_mods)
 
+func _physics_process(delta: float) -> void:
+	if !isSaferoom:
+		curTimer -= delta
+		if curTimer <= 0 && roomManager:
+			if !roomManager.punishmentActive:
+				roomManager.begin_punishment()
+
 func add_commands() -> void:
 	Console.add_command("set_fps", set_fps, ["int"], 1)
 	#Console.add_command("add_mod", add_mod_console, ["String", "int"], 2)
@@ -68,6 +79,8 @@ func add_commands() -> void:
 
 func saferoom_trigger(enter : bool) -> void:
 	isSaferoom = enter
+	if !enter:
+		curTimer = levelTimer
 	#refresh_mods()
 	#for enemy in instantiatedModScenes:
 		#var scene = instantiatedModScenes[enemy][0]
@@ -125,6 +138,8 @@ func add_mod(mod : TerminalSelection) -> void:
 	
 	if modTrack.has(mod.dataName):
 		modTrack[mod.dataName][0] += 1
+		if modTrack[mod.dataName][2] is ModifierEnemy:
+			modTrack[mod.dataName][2].curStack += 1
 		if mod is ModifierSelection:
 			if mod.duplicateStacking: add_to_scene(mod)
 	else:

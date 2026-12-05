@@ -21,8 +21,8 @@ func _mod_reset() -> void:
 		for child in windowChildren:
 			child.close()
 		windowChildren.clear()
-	realAppearInterval = appearInterval - (0.0 if curStack < 2 else curStack * stackMultiplier)
-	realWindowCount = windowCount + (0 if curStack < 2 else curStack)
+	realAppearInterval = appearInterval - ((curStack - 1) * stackMultiplier)
+	realWindowCount = windowCount + (curStack - 1)
 	curTimer = realAppearInterval
 	hexState = 0
 
@@ -56,7 +56,13 @@ func _process(delta: float) -> void:
 			if curTimer <= 0:
 				curTimer = 0
 				for count in realWindowCount:
-					spawn_window()
+					if count == realWindowCount - 1:
+						if GameManager.gameMods.has("hexFlora"):
+							spawn_window(true)
+						else:
+							spawn_window()
+					else:
+						spawn_window()
 				hexState = 1
 		1:
 			curTimer += delta
@@ -76,7 +82,7 @@ func _process(delta: float) -> void:
 			for child in windowChildren:
 				child.curTimer = curTimer
 
-func spawn_window() -> void:
+func spawn_window(flora : bool = false) -> void:
 	var instance : HexWindow = window.instantiate()
 	
 	instance.position = Vector2(randf_range(windowBounds.x, windowBounds.y), randf_range(windowBounds.z, windowBounds.w))
@@ -84,6 +90,7 @@ func spawn_window() -> void:
 	instance.windowRatio = randi_range(0, HexWindow.ratios.size()-1) as HexWindow.ratios
 	instance.windowIndex = windowChildren.size()
 	instance.closeWindow.connect(clear_window)
+	instance.isFlora = flora
 	
 	get_parent().add_child(instance)
 	windowChildren.append(instance)

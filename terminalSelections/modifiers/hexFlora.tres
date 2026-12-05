@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TerminalSelection" format=3 uid="uid://b2lqqwqorrc33"]
+
+[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_diavp"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_3w3k2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_diavp"]
+atlas = ExtResource("2_3w3k2")
+region = Rect2(400, 400, 400, 400)
+
+[resource]
+script = ExtResource("1_diavp")
+selectionIcon = SubResource("AtlasTexture_diavp")
+titleLine = 14
+descriptionLine = 15
+dataName = "hexFlora"
+dependencies = Array[String](["hex"])
+metadata/_custom_type_script = "uid://cwrfy4b6phfrl"

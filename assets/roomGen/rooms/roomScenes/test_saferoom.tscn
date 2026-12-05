@@ -8,6 +8,7 @@
 size = Vector2(864, 466)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ca62"]
+resource_local_to_scene = true
 size = Vector2(744, 276)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gcr2n"]

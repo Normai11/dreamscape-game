@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bevdr2d54pyyi" path="res://assets/objects/hazards/hazard_crusher.tscn" id="3_u1kry"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yo0td"]
+resource_local_to_scene = true
 size = Vector2(839, 888)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0q4ly"]

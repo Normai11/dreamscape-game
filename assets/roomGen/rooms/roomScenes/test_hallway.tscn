@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b6tv7t6i0kcvv" path="res://assets/objects/destroyable.gd" id="2_ck3i4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc3n8"]
+resource_local_to_scene = true
 size = Vector2(1112, 276)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2qa7"]

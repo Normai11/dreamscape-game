@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_x0c53"]
 [ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_5jweu"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_brroh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfen8"]
 atlas = ExtResource("2_5jweu")
-region = Rect2(0, 0, 400, 400)
+region = Rect2(800, 400, 400, 400)
 
 [resource]
 script = ExtResource("1_x0c53")
-selectionIcon = SubResource("AtlasTexture_brroh")
+selectionIcon = SubResource("AtlasTexture_cfen8")
 titleLine = 8
 descriptionLine = 9
 dataName = "discoBomb"

@@ -1,7 +1,9 @@
 class_name Player
 extends CharacterBody2D
 
+@onready var gui : PackedScene = preload("res://menus/in-game/player_gui.tscn")
 @onready var stateMachine : StateMachine = $StateMachine
+@onready var effectManager : EffectManager = $EffectManager
 @onready var collisionStand : CollisionShape2D = $Stand
 @onready var collisionCrouch : CollisionShape2D = $Crouch
 @onready var breakDetect : Area2D = $breakDetect
@@ -45,6 +47,8 @@ func _ready() -> void:
 	stateMachine.body_active()
 	set_debugTexture_visible("no")
 	add_commands()
+	
+	GameManager.sceneCanvas.add_child(gui.instantiate())
 
 func add_commands() -> void:
 	#Console.pause_enabled = true
