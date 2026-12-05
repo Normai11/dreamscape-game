@@ -20,7 +20,7 @@ func physics_update(delta) -> void:
 			else:
 				player.set_collision_mask_value(4, true)
 	
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	player.velocity.x = lerp(player.velocity.x, realSpeed * player.direction, 0.02)
 	
 	player.move_and_slide()

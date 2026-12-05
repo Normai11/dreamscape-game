@@ -13,6 +13,7 @@ const baseWindowSize : float = 400.0
 
 @onready var visual : NinePatchRect = $NinePatchRect
 
+@export var playerReference : Player
 @export var shrinkCurve : Curve
 @export var expireTime : float = 1.0
 @export var windowRatio : ratios = ratios.ONE_TO_ONE
@@ -77,5 +78,9 @@ func set_mouseOver(value : bool) -> void:
 	mouseOver = value
 
 func close() -> void:
+	if isFlora:
+		var effect = StatusEffect.new()
+		effect.configure_effect(0, 0.0, 3)
+		playerReference.effectManager.add_effect(effect)
 	closed = true
 	queue_free()

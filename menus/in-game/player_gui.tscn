@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vwao8")
 
-[node name="Statuses" type="CenterContainer" parent="." unique_id=467229684]
+[node name="Statuses" type="HBoxContainer" parent="." unique_id=2096627212]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -19,11 +19,13 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -495.0
-offset_top = -100.0
+offset_top = -132.0
 offset_right = 495.0
-offset_bottom = -32.0
+offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 13
+alignment = 1
 
 [node name="Label" type="Label" parent="." unique_id=441958512]
 layout_mode = 1

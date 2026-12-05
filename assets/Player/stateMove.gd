@@ -7,7 +7,7 @@ func enter() -> void:
 
 func physics_update(delta) -> void:
 	player.curCoyote -= 1
-	var moveSpeed : float = (player.baseSpeed if !Input.is_action_pressed("sprint") else player.baseSprint)
+	var moveSpeed : float = (player.baseSpeed * player.effectManager.totalWalkspdMult if !Input.is_action_pressed("sprint") else player.baseSprint * player.effectManager.totalRunspdMult)
 	var velocityWeight : float = delta * (player.acceleration if player.get_input() else player.deceleration) * (player.airMultiplier if !player.is_on_floor() else 1.0)
 	
 	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta

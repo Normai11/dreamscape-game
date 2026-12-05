@@ -13,7 +13,7 @@ func physics_update(delta) -> void:
 		player.direction = (1 if player.get_input() > 0 else -1)
 	
 	player.velocity.x = player.bonkVelocity * bonkDirection
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	if !Input.is_action_pressed("jump") && !player.is_on_floor():
 		player.velocity.y = lerp(player.velocity.y, player.gravity, 0.02)
 	

@@ -23,7 +23,7 @@ func physics_update(delta) -> void:
 		elif collider is GateTrigger:
 			collider.trigger()
 	
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	player.move_and_slide()
 	check_transitions()
 

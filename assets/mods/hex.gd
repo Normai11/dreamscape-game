@@ -91,6 +91,7 @@ func spawn_window(flora : bool = false) -> void:
 	instance.windowIndex = windowChildren.size()
 	instance.closeWindow.connect(clear_window)
 	instance.isFlora = flora
+	instance.playerReference = playerReference
 	
 	get_parent().add_child(instance)
 	windowChildren.append(instance)

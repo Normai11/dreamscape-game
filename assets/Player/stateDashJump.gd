@@ -7,7 +7,7 @@ func enter() -> void:
 	player.velocity.y = -player.jumpHeight/1.25
 
 func physics_update(delta) -> void:
-	player.velocity.y += player.gravity * delta
+	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	if !Input.is_action_pressed("jump") && !player.is_on_floor():
 		player.velocity.y = lerp(player.velocity.y, player.gravity, 0.02)
 	

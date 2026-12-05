@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://celpqp34w3ang" path="res://assets/Player/stateNoclip.gd" id="10_imw2v"]
 [ext_resource type="Texture2D" uid="uid://dfredcsrpo4jo" path="res://placeholders/player_texturesRenderTest.png" id="12_ty0rd"]
 [ext_resource type="Script" uid="uid://cf0hmnpo146eq" path="res://assets/statusEffects/effectManager.gd" id="14_2p6bb"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="15_vh163"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_674bt"]
 radius = 14.0
@@ -25,6 +26,10 @@ height = 76.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc3n8"]
 size = Vector2(75, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vh163"]
+atlas = ExtResource("15_vh163")
+region = Rect2(0, 0, 400, 400)
 
 [node name="Player" type="CharacterBody2D" unique_id=692287280 node_paths=PackedStringArray("movingStates", "interactionStates")]
 collision_layer = 2
@@ -158,3 +163,4 @@ metadata/_custom_type_script = "uid://bpw16dd11n7qd"
 
 [node name="EffectManager" type="Node" parent="." unique_id=1998018567]
 script = ExtResource("14_2p6bb")
+iconList = Array[AtlasTexture]([SubResource("AtlasTexture_vh163")])

@@ -46,9 +46,8 @@ var abilityUsed : bool = false
 func _ready() -> void:
 	stateMachine.body_active()
 	set_debugTexture_visible("no")
+	add_gui_scene()
 	add_commands()
-	
-	GameManager.sceneCanvas.add_child(gui.instantiate())
 
 func add_commands() -> void:
 	#Console.pause_enabled = true
@@ -57,6 +56,11 @@ func add_commands() -> void:
 	Console.add_command("set_stat", set_attribute, ["statName", "value", "type"], 3, "Set specific player attribute value")
 	Console.add_command_autocomplete_list("set_stat", get_property_names())
 	Console.add_command("set_debugPlayer", set_debugTexture_visible, ["boolean"], 1, "Sets visibility of player testing texture.")
+
+func add_gui_scene() -> void:
+	var guiScene = gui.instantiate()
+	guiScene.playerReference = self
+	GameManager.sceneCanvas.add_child(guiScene)
 
 func _physics_process(_delta: float) -> void:
 	debug_junk()
