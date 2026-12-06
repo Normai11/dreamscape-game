@@ -12,6 +12,7 @@ enum ratios {
 const baseWindowSize : float = 400.0
 
 @onready var visual : NinePatchRect = $NinePatchRect
+@onready var flora : PackedScene = preload("res://assets/mods/hexFlora.tscn")
 
 @export var playerReference : Player
 @export var shrinkCurve : Curve
@@ -79,8 +80,9 @@ func set_mouseOver(value : bool) -> void:
 
 func close() -> void:
 	if isFlora:
-		var effect = StatusEffect.new()
-		effect.configure_effect(0, 0.0, 3)
-		playerReference.effectManager.add_effect(effect)
+		var scene = flora.instantiate()
+		scene.playerReference = playerReference
+		scene.position = self.position
+		GameManager.sceneCanvas.add_child(scene)
 	closed = true
 	queue_free()
