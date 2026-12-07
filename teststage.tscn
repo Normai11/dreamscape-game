@@ -81,10 +81,6 @@ position = Vector2(-529, 1157)
 generateOnReady = true
 trialInterval = 5
 roomNum = 30
-punishmentPurgePercent = null
-punishmentActive = null
-punishmentInterval = null
-decayTime = null
 
 [node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
 position = Vector2(-403, 1119)

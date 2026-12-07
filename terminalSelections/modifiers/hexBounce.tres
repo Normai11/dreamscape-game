@@ -9,6 +9,7 @@ region = Rect2(0, 0, 400, 400)
 
 [resource]
 script = ExtResource("1_srbeh")
+hideFromShop = true
 selectionIcon = SubResource("AtlasTexture_lq3bn")
 titleLine = 12
 descriptionLine = 13

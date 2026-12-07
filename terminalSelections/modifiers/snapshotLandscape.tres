@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TerminalSelection" format=3 uid="uid://bddwtej2str3n"]
+
+[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_s16rs"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_loox7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vmid"]
+atlas = ExtResource("2_loox7")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_s16rs")
+selectionIcon = SubResource("AtlasTexture_3vmid")
+titleLine = 22
+descriptionLine = 23
+dataName = "snapLandscape"
+dependencies = Array[String](["snapshot"])
+exclusiveWith = Array[String](["snapPortrait"])
+metadata/_custom_type_script = "uid://cwrfy4b6phfrl"

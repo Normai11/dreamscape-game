@@ -1,8 +1,9 @@
 extends Area2D
 
-@onready var crosshair : TextureRect = $warn
+@onready var crosshair : NinePatchRect = $warn
 
 @export var playerReference : Player
+@export var frameSize : Vector2 = Vector2(140, 140)
 @export var predictMult : Vector2 = Vector2(1.48, 3.5)
 @export var introTimer : float = 0.75
 @export var trackTimer : float = 3.0
@@ -10,6 +11,11 @@ extends Area2D
 
 var curState : int = 0
 var curTimer : float = 0.0
+
+func _ready() -> void:
+	$hitbox.shape.size = frameSize*1.2
+	crosshair.size = frameSize
+	crosshair.position = crosshair.size/-2
 
 func _physics_process(delta: float) -> void:
 	curTimer += delta
@@ -27,7 +33,8 @@ func _physics_process(delta: float) -> void:
 				curTimer = 0.0
 				curState = 2
 		2:
-			crosshair.scale = lerp(crosshair.scale, Vector2(1.5, 1.5), 0.3)
+			crosshair.size = lerp(crosshair.size, frameSize * 1.5, 0.3)
+			crosshair.position = crosshair.size/-2
 			if curTimer >= shootTimer:
 				if self.has_overlapping_bodies():
 					var getBodies = self.get_overlapping_bodies()

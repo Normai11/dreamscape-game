@@ -11,7 +11,7 @@ Disco shines an [color=red]extra beam on top of the player[/color] after attacki
 Lightshow
 Disco gains an [color=gold]additional ray of light[/color] per attack, up to 6.
 Screensaver
-Hex's windows [color=gold]slide across the screen[/color]. Hitting a corner does [color=purple]Something[/color].
+Hex's windows [color=gold]slide across the screen[/color].
 Prosperity
 Hex will now open a [color=gold]marked window[/color]. Closing the window or letting it run will summon Flora. [color=red]Keep moving[/color] to let it prosper.
 Hijack
@@ -19,13 +19,13 @@ Hibernates in rooms. [color=gold]Leaving the room[/color] when she wakes will ca
 Stargazer
 Appears on the screen with a prompt. [color=red]Obey it's commands[/color] before it grows impatient.
 Snapshot
-Points itself toward your position. Don't be inside the frame.
-Panorama
-Snapshot's frame becomes wider. [color=pink]Exclusive with Panorama[/color]
+Points itself toward your position. [color=red]Don't be inside[/color] the frame.
+Landscape
+Snapshot's frame becomes wider. [color=pink]Exclusive with Portrait[/color]
 Portrait
-Snapshot's frame becomes taller. [color=pink]Exclusive with Portrait[/color]
-Photobomb
-After taking the first picture, Snapshot shoots a second, smaller frame in a shorter timeframe.
+Snapshot's frame becomes taller. [color=pink]Exclusive with Landscape[/color]
+Brake Check
+Stoplyte [color=red]immediately attacks again[/color] after its first check. 
 hex swipe upgrade
 Hex windows now detect held clicks. Swiping across open windows while holding M1 closes them.
 Reroll

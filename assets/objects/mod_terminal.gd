@@ -46,10 +46,19 @@ func verify_selection(selection : TerminalSelection) -> bool:
 	var isValid : bool = true
 	var getDataName : String = selection.dataName
 	var getDependencies : Array = selection.dependencies
+	var getExclusives : Array = selection.exclusiveWith
+	
+	if selection.hideFromShop:
+		isValid = false
 	
 	if !getDependencies.is_empty():
 		for mod in getDependencies:
 			if !GameManager.gameMods.has(mod):
+				isValid = false
+	
+	if !getExclusives.is_empty():
+		for mod in getExclusives:
+			if GameManager.gameMods.has(mod):
 				isValid = false
 	
 	if GameManager.modTrack.has(getDataName):

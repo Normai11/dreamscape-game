@@ -2,6 +2,7 @@
 class_name TerminalSelection
 extends Resource
 
+@export var hideFromShop : bool = false
 @export_category("Appearance")
 @export var selectionIcon : Texture2D
 @export var titleLine : int = 0

@@ -6,7 +6,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wfhrl"]
 atlas = ExtResource("4_wfhrl")
-region = Rect2(0, 0, 400, 400)
+region = Rect2(800, 0, 400, 400)
 
 [resource]
 script = ExtResource("1_jgknn")
