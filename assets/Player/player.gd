@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var breakDetect : Area2D = $breakDetect
 @onready var interactRay : RayCast2D = $interactRay
 
+@export var addGUI : bool = true
 @export var gravity : float = 1785.0
 @export var maxHits : int = 3
 @export var health : int = 1
@@ -46,7 +47,8 @@ var abilityUsed : bool = false
 func _ready() -> void:
 	stateMachine.body_active()
 	set_debugTexture_visible("no")
-	add_gui_scene()
+	if addGUI:
+		add_gui_scene()
 	add_commands()
 
 func add_commands() -> void:

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ModifierSelection" format=3 uid="uid://dj8yfe512dtju"]
+
+[ext_resource type="Script" uid="uid://cayc5beuou1yo" path="res://terminalSelections/modifierSelection.gd" id="1_icchp"]
+[ext_resource type="PackedScene" uid="uid://c0xdaxxq03064" path="res://assets/mods/hijack_manager.tscn" id="1_jnh7e"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_jnh7e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnh7e"]
+atlas = ExtResource("2_jnh7e")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_icchp")
+instanceScene = ExtResource("1_jnh7e")
+selectionIcon = SubResource("AtlasTexture_jnh7e")
+titleLine = 16
+descriptionLine = 17
+dataName = "hijack"
+maxStack = 3
+metadata/_custom_type_script = "uid://cayc5beuou1yo"

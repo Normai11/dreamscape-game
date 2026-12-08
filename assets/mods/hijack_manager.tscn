@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0xdaxxq03064"]
+
+[ext_resource type="Script" uid="uid://dtp7axkux2pve" path="res://assets/mods/hijack_manager.gd" id="1_7g43p"]
+
+[node name="hijackManager" type="Node" unique_id=1512945343]
+script = ExtResource("1_7g43p")

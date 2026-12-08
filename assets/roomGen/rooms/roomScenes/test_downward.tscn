@@ -21,11 +21,14 @@ size = Vector2(28, 131)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uth8u"]
 size = Vector2(584, 22)
 
-[node name="testDownward" type="Node2D" unique_id=439058609 node_paths=PackedStringArray("generationDetectArea", "editorObjects", "linkObj")]
+[node name="testDownward" type="Node2D" unique_id=439058609 node_paths=PackedStringArray("generationDetectArea", "editorObjects", "linkObj", "hijackSpawnLine")]
 script = ExtResource("1_4iu0x")
+roomSize = Vector2(1112, 335)
+roomMargin = Vector2(28, 46)
 generationDetectArea = NodePath("genDetect")
 editorObjects = [NodePath("exit"), NodePath("enter")]
 linkObj = NodePath("exit")
+hijackSpawnLine = [NodePath("hijackSpawn"), NodePath("hijackSpawn2")]
 metadata/_custom_type_script = "uid://k1php2ihsd34"
 
 [node name="genDetect" type="Area2D" parent="." unique_id=2132349580]
@@ -85,3 +88,9 @@ position = Vector2(1168, 379)
 
 [node name="enter" type="Marker2D" parent="." unique_id=2102286326]
 position = Vector2(0, 239)
+
+[node name="hijackSpawn" type="Line2D" parent="." unique_id=589269110]
+points = PackedVector2Array(169, 238, 408, 239)
+
+[node name="hijackSpawn2" type="Line2D" parent="." unique_id=906119440]
+points = PackedVector2Array(789, 378, 961, 379)

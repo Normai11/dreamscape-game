@@ -13,6 +13,6 @@ selectionIcon = SubResource("AtlasTexture_lq3bn")
 titleLine = 10
 descriptionLine = 11
 dataName = "discoAdd"
-maxStack = 3
+maxStack = 2
 dependencies = Array[String](["disco"])
 metadata/_custom_type_script = "uid://cwrfy4b6phfrl"

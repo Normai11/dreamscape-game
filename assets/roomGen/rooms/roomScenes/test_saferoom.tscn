@@ -25,6 +25,8 @@ size = Vector2(28, 299)
 
 [node name="test_saferoom" type="Node2D" unique_id=718704156 node_paths=PackedStringArray("generationDetectArea", "editorObjects", "linkObj")]
 script = ExtResource("1_w7ig0")
+roomSize = Vector2(744, 276)
+roomMargin = Vector2(28, 44)
 generationDetectArea = NodePath("genDetect")
 editorObjects = [NodePath("exit"), NodePath("enter")]
 linkObj = NodePath("exit")

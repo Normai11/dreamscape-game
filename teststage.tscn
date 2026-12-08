@@ -19,6 +19,9 @@ viewport_path = NodePath("CanvasLayer/CanvasEnemies/SubViewport")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8n54"]
 size = Vector2(1252, 72)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aha85"]
+size = Vector2(208, 72)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p73gb"]
 size = Vector2(3024, 72)
 
@@ -50,10 +53,23 @@ position = Vector2(-559, 584)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1032225854]
 shape = SubResource("RectangleShape2D_e8n54")
 
+[node name="StaticBody2D9" type="StaticBody2D" parent="." unique_id=1915042106]
+position = Vector2(-613, 1214)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9" unique_id=1134928316]
+shape = SubResource("RectangleShape2D_aha85")
+
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1599100054]
 position = Vector2(-1980, 240)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=610265567]
+shape = SubResource("RectangleShape2D_e8n54")
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="." unique_id=111641641]
+position = Vector2(-2563, 709)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8" unique_id=1209656875]
 shape = SubResource("RectangleShape2D_e8n54")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1766851684]
@@ -77,13 +93,12 @@ scale = Vector2(-1, 1)
 polygon = PackedVector2Array(-450, -418, -547, -76, -87, -76)
 
 [node name="roomManager" parent="." unique_id=1508716217 instance=ExtResource("7_abapv")]
-position = Vector2(-529, 1157)
-generateOnReady = true
+position = Vector2(-505, 1179)
 trialInterval = 5
-roomNum = 30
+roomNum = 50
 
 [node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
-position = Vector2(-403, 1119)
+position = Vector2(-670, 1143)
 doBonkPenalty = true
 
 [node name="advCamera" type="Camera2D" parent="." unique_id=1112012548 node_paths=PackedStringArray("cameraTarget")]
@@ -159,5 +174,9 @@ position = Vector2(-1921, 137)
 shopOrder = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 [node name="modTerminal2" parent="." unique_id=1469856006 instance=ExtResource("12_aha85")]
-position = Vector2(-280, 1106)
+position = Vector2(-724, 1126)
 shopOrder = Array[int]([0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="multiDoor2" parent="." unique_id=589385128 instance=ExtResource("12_p73gb")]
+position = Vector2(-489, 1138)
+doorType = 1

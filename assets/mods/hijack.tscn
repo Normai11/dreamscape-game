@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://da7sid0f0xjb8"]
+
+[ext_resource type="Script" uid="uid://cu1m262u7j3tx" path="res://assets/mods/hijack.gd" id="1_88mtg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc3n8"]
+resource_local_to_scene = true
+size = Vector2(100, 100)
+
+[node name="Hijack" type="Node2D" unique_id=512710744]
+script = ExtResource("1_88mtg")
+maxRange = Vector2(1250, 1250)
+
+[node name="Enabler" type="VisibleOnScreenNotifier2D" parent="." unique_id=1540208913]
+
+[node name="roomDetect" type="Area2D" parent="." unique_id=1540611949]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="roomDetect" unique_id=152448370]
+shape = SubResource("RectangleShape2D_fc3n8")
+debug_color = Color(0.63066787, 0, 0.70196074, 0.41960785)
+
+[node name="playerDetect" type="RayCast2D" parent="." unique_id=1791759840]
+position = Vector2(0, -50)
+collision_mask = 3
+hit_from_inside = true
+
+[connection signal="screen_entered" from="Enabler" to="." method="verify_mod"]

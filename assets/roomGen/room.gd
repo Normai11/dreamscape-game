@@ -2,10 +2,13 @@ class_name Room
 extends Node2D
 
 #@export var roomConfiguration : RoomConfiguration
+@export var roomSize : Vector2
+@export var roomMargin : Vector2
 @export var generationDetectArea : Area2D
 @export var deleteObjects : bool = true
 @export var editorObjects : Array[Node]
 @export var linkObj : Marker2D
+@export var hijackSpawnLine : Array[Line2D]
 
 var cleanupOrder : int = 0
 

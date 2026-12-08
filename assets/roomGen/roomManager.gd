@@ -1,6 +1,7 @@
 @tool
 class_name RoomManager
 extends Node2D
+signal generated
 
 const searchPath : String = "res://assets/roomGen/rooms/roomCFG/"
 
@@ -36,7 +37,6 @@ var exitRoomList : Array[RoomConfiguration] = []
 var saferoomList : Array[RoomConfiguration] = []
 var roomWeights : Array[float] = []
 var instantiatedRoomList : Array[Room] = []
-var existentRoomList : Array[Room] = []
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -141,6 +141,7 @@ func generate_rooms() -> void:
 	
 	place_exit()
 	cleanup_room_areas()
+	generated.emit()
 
 func place_exit() -> void:
 	var exitRoom = exitRoomList[RNG.randi_range(0, exitRoomList.size() - 1)]
