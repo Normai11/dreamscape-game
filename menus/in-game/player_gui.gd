@@ -23,9 +23,17 @@ func get_status_effects() -> void:
 			texture.queue_free()
 	addedStatusVisuals.clear()
 	
+	var existingUIDs : Dictionary[int, StatusDisplay]
 	for status in playerReference.effectManager.effectNodes:
 		if !status.hidden:
-			var texture = statusVisual.instantiate()
-			texture.linkEffect = status
-			addedStatusVisuals.append(texture)
-			statusContainer.add_child(texture)
+			if existingUIDs.has(status.uid):
+				existingUIDs[status.uid].update_static()
+				existingUIDs[status.uid].linkEffects.append(status)
+			else:
+				var texture = statusVisual.instantiate()
+				texture.linkEffects.append(status)
+				texture.manager = playerReference.effectManager
+				texture.linkUID = status.uid
+				existingUIDs[status.uid] = texture
+				addedStatusVisuals.append(texture)
+				statusContainer.add_child(texture)

@@ -51,3 +51,12 @@ offset_right = 4.0
 offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="Label" type="Label" parent="." unique_id=1566068871]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 54.0
+offset_right = 125.0
+offset_bottom = 99.0
+theme_override_font_sizes/font_size = 32
+text = "#"

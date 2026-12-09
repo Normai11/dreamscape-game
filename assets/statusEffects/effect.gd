@@ -12,6 +12,7 @@ enum PROPERTY {
 	MAXHEALTH
 }
 
+@export var uid : int = 0
 @export var active : bool = false
 @export var hidden : bool = false
 ## What icon to grab for the status indicator. Managed by effectManager found in Player scene.
@@ -24,6 +25,7 @@ enum PROPERTY {
 @export var timed : bool = true
 ## Only functional when Timed is true
 @export var effectTime : float = 10.0
+
 var curTimer : float = 0.0
 
 func configure_effect(property : int, potency : float, time : float = -1.0, icon : int = 0) -> void:

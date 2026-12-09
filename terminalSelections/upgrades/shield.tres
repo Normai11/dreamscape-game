@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TerminalSelection" format=3 uid="uid://dnvb34pb8tqrp"]
+
+[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_oclne"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_tuaf2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he84r"]
+atlas = ExtResource("2_tuaf2")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_oclne")
+selectionIcon = SubResource("AtlasTexture_he84r")
+titleLine = 2
+dataName = "shield"
+maxStack = 2
+metadata/_custom_type_script = "uid://cwrfy4b6phfrl"

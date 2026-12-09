@@ -17,7 +17,7 @@ func add_commands() -> void:
 
 func test_add_effect() -> void:
 	var testEffect = StatusEffect.new()
-	testEffect.configure_effect(2, -0.0, 1.0)
+	testEffect.configure_effect(2, -0.0, 4.0)
 	add_effect(testEffect)
 
 func _ready() -> void:

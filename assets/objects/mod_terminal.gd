@@ -5,9 +5,12 @@ extends Interactable
 
 @export var sandbox : bool = false
 @export var shopOrder : Array[int] = [0,1]
+@export var selectionAmount : int = 4
+@export var starterRerolls : int = 2
 @export var terminalSelection : Array[TerminalSelection]
 @export var upgradeSelection : Array[TerminalSelection]
 
+var curReroll : int = 0
 var availableMods : Array[TerminalSelection]
 var availableUpgrades : Array[TerminalSelection]
 var curShop : int = 0
@@ -20,6 +23,8 @@ func _ready() -> void:
 		for i in 128:
 			shopOrder.append(0)
 			shopOrder.append(1)
+	
+	curReroll = starterRerolls + GameManager.rerollBonus
 
 func roll_mods() -> void:
 	#var selected : TerminalSelection
@@ -29,7 +34,7 @@ func roll_mods() -> void:
 	var validMods = availableMods.filter(verify_selection)
 	validMods.shuffle()
 	
-	for slot in mini(validMods.size(), 4):
+	for slot in mini(validMods.size(), selectionAmount):
 		var selected = validMods[slot]
 		terminalSelection.append(selected)
 

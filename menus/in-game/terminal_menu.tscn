@@ -1,6 +1,21 @@
 [gd_scene format=3 uid="uid://cskj05bgr6yhh"]
 
 [ext_resource type="Script" uid="uid://bonq0mm80k2g7" path="res://menus/in-game/terminal_menu.gd" id="1_oklgs"]
+[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="2_h0mnk"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="3_nhnxi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37p7d"]
+atlas = ExtResource("3_nhnxi")
+region = Rect2(0, 400, 400, 400)
+
+[sub_resource type="Resource" id="Resource_oklgs"]
+script = ExtResource("2_h0mnk")
+selectionIcon = SubResource("AtlasTexture_37p7d")
+titleLine = 30
+descriptionLine = 31
+dataName = "reroll"
+maxStack = 0
+metadata/_custom_type_script = "uid://cwrfy4b6phfrl"
 
 [node name="terminalMenu" type="Control" unique_id=1435308737]
 layout_mode = 3
@@ -10,6 +25,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_oklgs")
+rerollDetails = SubResource("Resource_oklgs")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=772707767]
 layout_mode = 1
@@ -67,9 +83,18 @@ anchor_bottom = 1.0
 offset_left = 48.0
 offset_right = 693.0
 grow_vertical = 2
-theme_override_constants/separation = 48
+theme_override_constants/separation = 28
 alignment = 1
+
+[node name="debugReroll" type="Button" parent="." unique_id=1396936699]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 99.0
+offset_right = 965.0
+offset_bottom = 107.0
+text = "reroll selection"
 
 [connection signal="timeout" from="switchCooldown" to="." method="switch_shop"]
 [connection signal="pressed" from="debugKillMenu" to="." method="_on_button_4_pressed"]
 [connection signal="pressed" from="confirm" to="." method="confirm_selection"]
+[connection signal="pressed" from="debugReroll" to="." method="reroll_selection"]

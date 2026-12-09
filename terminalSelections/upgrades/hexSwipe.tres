@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="TerminalSelection" format=3 uid="uid://dxf8d8p1ydktb"]
 
 [ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_qpn7j"]
-[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_he0ow"]
+[ext_resource type="Texture2D" uid="uid://da7squc7joftc" path="res://terminalSelections/upgradeAtlas.png" id="2_qpn7j"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_he84r"]
-atlas = ExtResource("2_he0ow")
+[sub_resource type="AtlasTexture" id="AtlasTexture_he0ow"]
+atlas = ExtResource("2_qpn7j")
 region = Rect2(0, 0, 400, 400)
 
 [resource]
 script = ExtResource("1_qpn7j")
-selectionIcon = SubResource("AtlasTexture_he84r")
+selectionIcon = SubResource("AtlasTexture_he0ow")
 titleLine = 28
 descriptionLine = 29
 dataName = "hexSwipe"

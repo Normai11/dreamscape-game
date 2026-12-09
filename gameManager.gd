@@ -1,8 +1,11 @@
 extends Node
+signal saferoom
+
 
 @onready var terminal = preload("res://menus/in-game/terminal_menu.tscn")
 
 @export var roomManager : RoomManager
+@export var rerollBonus : int = 0
 @export var levelTimer : float = 120.0
 var curTimer : float = 120.0
 
@@ -81,6 +84,7 @@ func saferoom_trigger(enter : bool) -> void:
 	isSaferoom = enter
 	if !enter:
 		curTimer = levelTimer
+	saferoom.emit(enter)
 	#refresh_mods()
 	#for enemy in instantiatedModScenes:
 		#var scene = instantiatedModScenes[enemy][0]

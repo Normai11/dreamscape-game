@@ -6,6 +6,8 @@ signal _modSelected
 @onready var displayHeader : RichTextLabel = $Texts/Header
 @onready var displayDesc : RichTextLabel = $Texts/Description
 
+@export var displayProperty : StringName
+@export var propertyParent : Node
 @export var associatedModSelection : TerminalSelection
 @export var isDisplay : bool = false
 
@@ -20,6 +22,9 @@ func set_details() -> void:
 		else:
 			displayHeader.text = "No Language file!"
 			displayDesc.text = "No Language file!"
+	if propertyParent:
+		var property = propertyParent.get(displayProperty)
+		displayDesc.text = displayDesc.text % property
 
 func _ready() -> void:
 	set_details()

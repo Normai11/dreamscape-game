@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 					queue_free()
 				else:
 					var lingerEffect : StatusEffect = StatusEffect.new()
-					lingerEffect.configure_effect(0, 0.0, lingerTime, 0)
+					lingerEffect.configure_effect(0, 0.0, lingerTime, 1)
 					
 					anims.play("rot")
 					playerReference.effectManager.add_effect(lingerEffect)

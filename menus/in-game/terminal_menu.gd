@@ -4,6 +4,7 @@ extends Control
 @onready var modbutton : PackedScene = preload("res://menus/in-game/modSelectButton.tscn")
 @onready var container : VBoxContainer = $modContainer
 
+@export var rerollDetails : TerminalSelection
 @export var sandbox : bool = true
 @export var modList : Array[modifierButton]
 @export var parentObject : TerminalObject
@@ -41,32 +42,35 @@ func _ready() -> void:
 			modList.append(button)
 	else:
 		if parentObject.shopOrder[parentObject.curShop] == 0:
-			add_buttons_modifiers()
+			add_selections(parentObject.terminalSelection)
 		else:
-			add_buttons_upgrades()
+			add_selections(parentObject.upgradeSelection)
 
-func add_buttons_modifiers() -> void:
-	for mod in parentObject.terminalSelection:
+func add_selections(selectionArray : Array[TerminalSelection]) -> void:
+	for mod in selectionArray:
 		var button : modifierButton = modbutton.instantiate()
 		button.associatedModSelection = mod
 		button._modSelected.connect(handle_modSelection_selected)
 		container.add_child(button)
 		modList.append(button)
+	
+	if parentObject.curReroll > 0:
+		add_reroll_selection()
 
-func add_buttons_upgrades() -> void:
-	for upgrd in parentObject.upgradeSelection:
-		var button : modifierButton = modbutton.instantiate()
-		button.associatedModSelection = upgrd
-		button._modSelected.connect(handle_modSelection_selected)
-		container.add_child(button)
-		modList.append(button)
+func add_reroll_selection() -> void:
+	var button : modifierButton = modbutton.instantiate()
+	button.associatedModSelection = rerollDetails
+	button._modSelected.connect(handle_modSelection_selected)
+	button.propertyParent = parentObject
+	button.displayProperty = &"curReroll"
+	container.add_child(button)
+	modList.append(button)
 
 func _process(_delta: float) -> void:
 	for obj in modList:
 		if selectedMod != obj:
 			obj.position.x = lerp(obj.position.x, 48.0, 0.3)
 	if selectedMod:
-		
 		selectedMod.position.x = lerp(selectedMod.position.x, selectedOrigin.x + 50, 0.3)
 
 func handle_modSelection_selected(object : modifierButton) -> void:
@@ -77,6 +81,10 @@ func handle_modSelection_selected(object : modifierButton) -> void:
 		selectedOrigin = selectedMod.position
 
 func confirm_selection() -> void:
+	if selectedMod.displayProperty == &"curReroll":
+		reroll_selection()
+		return
+	
 	modQueue.append(selectedMod.associatedModSelection.dataName)
 	debugaddline(selectedMod.associatedModSelection.dataName)
 	parentObject.selectedItems.append(selectedMod.associatedModSelection)
@@ -102,7 +110,24 @@ func switch_shop() -> void:
 	else:
 		if parentObject.shopOrder[parentObject.curShop] == 1:
 			parentObject.roll_upgrades()
-			add_buttons_upgrades()
+			add_selections(parentObject.upgradeSelection)
 		else:
 			parentObject.roll_mods()
-			add_buttons_modifiers()
+			add_selections(parentObject.terminalSelection)
+
+func reroll_selection() -> void:
+	selectedMod = null
+	parentObject.curReroll -= 1
+	
+	for obj in modList:
+		if selectedMod != obj:
+			obj.queue_free()
+	modList.clear()
+	
+	match parentObject.shopOrder[parentObject.curShop]:
+		0:
+			parentObject.roll_mods()
+			add_selections(parentObject.terminalSelection)
+		1:
+			parentObject.roll_upgrades()
+			add_selections(parentObject.upgradeSelection)

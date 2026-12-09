@@ -11,6 +11,7 @@ extends CharacterBody2D
 
 @export var addGUI : bool = true
 @export var gravity : float = 1785.0
+@export var boundlessShield : bool = false
 @export var maxHits : int = 3
 @export var health : int = 1
 @export var coyoteFrames : int = 4
@@ -50,6 +51,9 @@ func _ready() -> void:
 	if addGUI:
 		add_gui_scene()
 	add_commands()
+	replenish_stats()
+	
+	GameManager.saferoom.connect(replenish_stats)
 
 func add_commands() -> void:
 	#Console.pause_enabled = true
@@ -75,6 +79,26 @@ func _physics_process(_delta: float) -> void:
 			if collider is Interactable:
 				if Input.is_action_just_pressed("interact"):
 					collider._interacted()
+
+func damage_player(pierceShield : bool = false) -> void:
+	if boundlessShield:
+		boundlessShield = false
+		return
+	if pierceShield:
+		health = -1
+	else:
+		health -= 1
+
+func replenish_stats(do : bool = true) -> void:
+	if !do:
+		return
+	maxHits = 1
+	if GameManager.gameMods.has("shield"):
+		maxHits += GameManager.modTrack["shield"][0]
+		
+		var displayMod : StatusEffect
+	
+	health = maxHits
 
 func debug_junk() -> void:
 	$debugSpeed.text = str(velocity) + "\ntrackstart : " + str($StateMachine/Crouch.trackStartTime > crouchTrackStartDur)
