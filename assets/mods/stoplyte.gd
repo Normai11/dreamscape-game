@@ -71,6 +71,7 @@ func _process(delta: float) -> void:
 			if phaseTimer <= 0 or !playerReference.is_moving():
 				#light.color.v = 0.14486655592918
 				if playerReference.is_moving():
+					playerReference.damage_player()
 					print("stoplyte Hit! Hit state: " + str(playerReference.stateMachine.currentState))
 				phaseTimer = realAppearInterval
 				lightPhase = 0

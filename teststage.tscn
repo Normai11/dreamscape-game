@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bevdr2d54pyyi" path="res://assets/objects/hazards/hazard_crusher.tscn" id="11_p73gb"]
 [ext_resource type="PackedScene" uid="uid://barrfowqcvbgr" path="res://assets/objects/mod_terminal.tscn" id="12_aha85"]
 [ext_resource type="PackedScene" uid="uid://dfnj0pam7funi" path="res://assets/objects/multi_door.tscn" id="12_p73gb"]
+[ext_resource type="PackedScene" uid="uid://cshlqxe2gi4g3" path="res://assets/roomGen/rooms/roomScenes/test_saferoom.tscn" id="13_aha85"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_fc3n8"]
 viewport_path = NodePath("CanvasLayer/CanvasEnemies/SubViewport")
@@ -19,11 +20,12 @@ viewport_path = NodePath("CanvasLayer/CanvasEnemies/SubViewport")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8n54"]
 size = Vector2(1252, 72)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_aha85"]
-size = Vector2(208, 72)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p73gb"]
 size = Vector2(3024, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aha85"]
+resource_local_to_scene = true
+size = Vector2(744, 276)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fpwpd"]
 size = Vector2(52, 178)
@@ -52,12 +54,6 @@ position = Vector2(-559, 584)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1032225854]
 shape = SubResource("RectangleShape2D_e8n54")
-
-[node name="StaticBody2D9" type="StaticBody2D" parent="." unique_id=1915042106]
-position = Vector2(-613, 1214)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9" unique_id=1134928316]
-shape = SubResource("RectangleShape2D_aha85")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1599100054]
 position = Vector2(-1980, 240)
@@ -93,12 +89,21 @@ scale = Vector2(-1, 1)
 polygon = PackedVector2Array(-450, -418, -547, -76, -87, -76)
 
 [node name="roomManager" parent="." unique_id=1508716217 instance=ExtResource("7_abapv")]
-position = Vector2(-505, 1179)
+position = Vector2(-506, 1199)
 trialInterval = 5
 roomNum = 50
 
+[node name="test_saferoom" parent="." unique_id=718704156 instance=ExtResource("13_aha85")]
+position = Vector2(-1306, 879)
+
+[node name="size" parent="test_saferoom/genDetect" parent_id_path=PackedInt32Array(718704156, 1463885539) index="0" unique_id=1193026773]
+shape = SubResource("RectangleShape2D_aha85")
+
+[node name="modTerminal" parent="test_saferoom" index="11" unique_id=1733532038]
+sandbox = true
+
 [node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
-position = Vector2(-670, 1143)
+position = Vector2(-1206, 1140)
 doBonkPenalty = true
 
 [node name="advCamera" type="Camera2D" parent="." unique_id=1112012548 node_paths=PackedStringArray("cameraTarget")]
@@ -169,14 +174,8 @@ position = Vector2(2658, -187)
 [node name="hazardCrusher6" parent="." unique_id=1749100424 instance=ExtResource("11_p73gb")]
 position = Vector2(2951, -187)
 
-[node name="modTerminal" parent="." unique_id=1733532038 instance=ExtResource("12_aha85")]
+[node name="modTerminal" parent="." unique_id=1337155514 instance=ExtResource("12_aha85")]
 position = Vector2(-1921, 137)
 shopOrder = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
-[node name="modTerminal2" parent="." unique_id=1469856006 instance=ExtResource("12_aha85")]
-position = Vector2(-724, 1126)
-shopOrder = Array[int]([0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-
-[node name="multiDoor2" parent="." unique_id=589385128 instance=ExtResource("12_p73gb")]
-position = Vector2(-489, 1138)
-doorType = 1
+[editable path="test_saferoom"]

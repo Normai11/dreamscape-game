@@ -12,6 +12,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	$Label.text = str(roundi(abs(GameManager.curTimer)))
+	$Label2.text = "HP: %s / %s" % [playerReference.health, playerReference.maxHits]
 	if GameManager.curTimer < -0.49:
 		$Label.modulate = Color.RED
 	else:

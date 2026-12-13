@@ -11,7 +11,7 @@ extends CharacterBody2D
 
 @export var addGUI : bool = true
 @export var gravity : float = 1785.0
-@export var boundlessShield : bool = false
+@export var invincibilityTime : float = 0.75
 @export var maxHits : int = 3
 @export var health : int = 1
 @export var coyoteFrames : int = 4
@@ -44,6 +44,7 @@ const interactRayLength : float = 80.0
 var direction : int = 1
 var curCoyote : int = 0
 var abilityUsed : bool = false
+var curITime : float = 0.0
 
 func _ready() -> void:
 	stateMachine.body_active()
@@ -51,12 +52,12 @@ func _ready() -> void:
 	if addGUI:
 		add_gui_scene()
 	add_commands()
-	replenish_stats()
+	saferoom(false)
 	
-	GameManager.saferoom.connect(replenish_stats)
+	GameManager.saferoom.connect(saferoom)
 
 func add_commands() -> void:
-	#Console.pause_enabled = true
+	Console.pause_enabled = true
 	Console.add_command("set_state", change_state, ["stateName"], 1, "Set player state")
 	Console.add_command_autocomplete_list("set_state", stateMachine.states.keys())
 	Console.add_command("set_stat", set_attribute, ["statName", "value", "type"], 3, "Set specific player attribute value")
@@ -68,9 +69,10 @@ func add_gui_scene() -> void:
 	guiScene.playerReference = self
 	GameManager.sceneCanvas.add_child(guiScene)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	debug_junk()
 	
+	curITime -= delta
 	interactRay.target_position.x = interactRayLength * direction
 	
 	if get_can_interact():
@@ -80,25 +82,15 @@ func _physics_process(_delta: float) -> void:
 				if Input.is_action_just_pressed("interact"):
 					collider._interacted()
 
-func damage_player(pierceShield : bool = false) -> void:
-	if boundlessShield:
-		boundlessShield = false
-		return
-	if pierceShield:
-		health = -1
-	else:
+func damage_player() -> void:
+	if curITime <= 0.0:
 		health -= 1
+		curITime = invincibilityTime
+		print("Player hit")
 
-func replenish_stats(do : bool = true) -> void:
-	if !do:
-		return
-	maxHits = 1
-	if GameManager.gameMods.has("shield"):
-		maxHits += GameManager.modTrack["shield"][0]
-		
-		var displayMod : StatusEffect
-	
-	health = maxHits
+func saferoom(safe : bool) -> void:
+	if !safe:
+		health = maxHits
 
 func debug_junk() -> void:
 	$debugSpeed.text = str(velocity) + "\ntrackstart : " + str($StateMachine/Crouch.trackStartTime > crouchTrackStartDur)

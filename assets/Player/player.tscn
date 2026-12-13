@@ -42,6 +42,7 @@ floor_constant_speed = true
 floor_max_angle = 1.3089969
 floor_snap_length = 48.0
 script = ExtResource("1_7gujn")
+maxHits = 2
 movingStates = [NodePath("StateMachine/Move"), NodePath("StateMachine/Slide"), NodePath("StateMachine/Dash"), NodePath("StateMachine/dashJump")]
 interactionStates = [NodePath("StateMachine/Idle"), NodePath("StateMachine/Move"), NodePath("StateMachine/Crouch"), NodePath("StateMachine/dashJump"), NodePath("StateMachine/Bonk"), NodePath("StateMachine/NOCLIP")]
 noclipSpeed = 1600.0

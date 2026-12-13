@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="TerminalSelection" format=3 uid="uid://dxf8d8p1ydktb"]
+[gd_resource type="Resource" script_class="UpgradeSelection" format=3 uid="uid://cp6qevy7tph22"]
 
-[ext_resource type="Script" uid="uid://cwrfy4b6phfrl" path="res://terminalSelections/terminalSelection.gd" id="1_qpn7j"]
+[ext_resource type="Script" uid="uid://cyo60jmdo3g58" path="res://terminalSelections/upgradeSelection.gd" id="1_qpn7j"]
 [ext_resource type="Texture2D" uid="uid://da7squc7joftc" path="res://terminalSelections/upgradeAtlas.png" id="2_qpn7j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_he0ow"]
@@ -14,4 +14,4 @@ titleLine = 28
 descriptionLine = 29
 dataName = "hexSwipe"
 dependencies = Array[String](["hex"])
-metadata/_custom_type_script = "uid://cwrfy4b6phfrl"
+metadata/_custom_type_script = "uid://cyo60jmdo3g58"

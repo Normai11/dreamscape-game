@@ -8,11 +8,11 @@ extends Interactable
 @export var selectionAmount : int = 4
 @export var starterRerolls : int = 2
 @export var terminalSelection : Array[TerminalSelection]
-@export var upgradeSelection : Array[TerminalSelection]
+@export var upgradeSelection : Array[UpgradeSelection]
 
 var curReroll : int = 0
 var availableMods : Array[TerminalSelection]
-var availableUpgrades : Array[TerminalSelection]
+var availableUpgrades : Array[UpgradeSelection]
 var curShop : int = 0
 var selectedItems : Array[TerminalSelection]
 
@@ -20,15 +20,14 @@ func _ready() -> void:
 	roll_mods()
 	if sandbox:
 		shopOrder.clear()
-		for i in 128:
-			shopOrder.append(0)
-			shopOrder.append(1)
+		for i in 1028:
+			shopOrder.append(-1)
 	
 	curReroll = starterRerolls + GameManager.rerollBonus
 
 func roll_mods() -> void:
 	#var selected : TerminalSelection
-	availableMods = GameManager.modFiles.duplicate()
+	availableMods = GameManager.modFiles.values().duplicate()
 	terminalSelection.clear()
 	
 	var validMods = availableMods.filter(verify_selection)
@@ -39,13 +38,16 @@ func roll_mods() -> void:
 		terminalSelection.append(selected)
 
 func roll_upgrades() -> void:
-	var selected : TerminalSelection
-	availableUpgrades = GameManager.upgradeFiles.duplicate()
+	#var selected : TerminalSelection
+	availableUpgrades = GameManager.upgradeFiles.values().duplicate()
 	upgradeSelection.clear()
-	for shopSlot in clamp(availableUpgrades.size(), 1, 4):
-		selected = availableUpgrades[randi_range(0, availableUpgrades.size() - 1)]
+	
+	var validUpgrds = availableUpgrades.filter(verify_selection)
+	validUpgrds.shuffle()
+	
+	for slot in mini(validUpgrds.size(), selectionAmount):
+		var selected = validUpgrds[slot]
 		upgradeSelection.append(selected)
-		availableUpgrades.erase(selected)
 
 func verify_selection(selection : TerminalSelection) -> bool:
 	var isValid : bool = true
@@ -53,24 +55,41 @@ func verify_selection(selection : TerminalSelection) -> bool:
 	var getDependencies : Array = selection.dependencies
 	var getExclusives : Array = selection.exclusiveWith
 	
+	if selection is UpgradeSelection:
+		if !getDependencies.is_empty():
+			for mod in getDependencies:
+				if !GameManager.gameMods.has(mod) && !GameManager.gameUpgrades.has(mod):
+					isValid = false
+		
+		if !getExclusives.is_empty():
+			for mod in getExclusives:
+				if GameManager.gameUpgrades.has(mod):
+					isValid = false
+		
+		if GameManager.upgrdTrack.has(getDataName):
+			var getArray : Array = GameManager.upgrdTrack[getDataName]
+			
+			if getArray[0] >= selection.maxStack:
+				isValid = false
+	else:
+		if !getDependencies.is_empty():
+			for mod in getDependencies:
+				if !GameManager.gameMods.has(mod):
+					isValid = false
+		
+		if !getExclusives.is_empty():
+			for mod in getExclusives:
+				if GameManager.gameMods.has(mod):
+					isValid = false
+		
+		if GameManager.modTrack.has(getDataName):
+			var getArray : Array = GameManager.modTrack[getDataName]
+			
+			if getArray[0] >= selection.maxStack:
+				isValid = false
+	
 	if selection.hideFromShop:
 		isValid = false
-	
-	if !getDependencies.is_empty():
-		for mod in getDependencies:
-			if !GameManager.gameMods.has(mod):
-				isValid = false
-	
-	if !getExclusives.is_empty():
-		for mod in getExclusives:
-			if GameManager.gameMods.has(mod):
-				isValid = false
-	
-	if GameManager.modTrack.has(getDataName):
-		var getArray : Array = GameManager.modTrack[getDataName]
-		
-		if getArray[0] >= selection.maxStack:
-			isValid = false
 	
 	return isValid
 

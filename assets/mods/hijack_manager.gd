@@ -25,7 +25,7 @@ func spawn_hijacks() -> void:
 	
 	var idx : int = 0
 	while canContinue:
-		var randInterval : int = randi_range(appearRange.x, appearRange.y)
+		var randInterval : int = GameManager.RNG.randi_range(appearRange.x, appearRange.y)
 		if idx + randInterval <= roomSet.size() - 4:
 			idx += randInterval
 			

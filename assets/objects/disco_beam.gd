@@ -39,8 +39,7 @@ func _process(delta: float) -> void:
 		for beam in beams:
 			if beam.is_colliding():
 				# damage function
-				print("Beam Hit!")
-				#playerReference.damage_player()
+				playerReference.damage_player()
 
 func create_beams() -> void:
 	var beamShape = CircleShape2D.new()
@@ -75,7 +74,7 @@ func create_beams() -> void:
 
 func _beam_expire() -> void:
 	visualTween.kill()
-	lingerTimer = 0.1
+	lingerTimer = 0.07
 	$Center.visible = false
 	
 	tween.kill()

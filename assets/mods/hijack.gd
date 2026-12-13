@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 			
 			if getRoom[0] is Player:
 				if curTimer >= killTime:
-					printerr("oooohh dead by hijack")
+					playerReference.damage_player()
 					queue_free()
 			else:
 				queue_free()
@@ -65,7 +65,7 @@ func pick_spawn_position(lines : Array[Line2D]) -> Vector2:
 		if pointCount < 2:
 			randPoint.append(spawnLine.to_global(spawnLine.get_point_position(0)))
 		else:
-			var idx : int = randi_range(0, pointCount - 2)
+			var idx : int = GameManager.RNG.randi_range(0, pointCount - 2)
 			var point1 : Vector2 = spawnLine.get_point_position(idx)
 			var point2 : Vector2 = spawnLine.get_point_position(idx + 1)
 			
@@ -75,4 +75,4 @@ func pick_spawn_position(lines : Array[Line2D]) -> Vector2:
 		queue_free()
 		return Vector2.ZERO
 	
-	return randPoint[randi_range(0, randPoint.size()-1)]
+	return randPoint[GameManager.RNG.randi_range(0, randPoint.size()-1)]

@@ -76,13 +76,20 @@ offset_top = 1.0
 offset_right = 728.0
 offset_bottom = 24.0
 
-[node name="modContainer" type="VBoxContainer" parent="." unique_id=782405852]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_left = 48.0
-offset_right = 693.0
-grow_vertical = 2
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=378648829]
+clip_contents = false
+layout_mode = 0
+offset_left = 105.0
+offset_top = 8.0
+offset_right = 750.0
+offset_bottom = 640.0
+theme_override_constants/scrollbar_h_separation = 100
+horizontal_scroll_mode = 0
+
+[node name="modContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=782405852]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 28
 alignment = 1
 

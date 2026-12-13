@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeSelection" format=3 uid="uid://q7htsbjnddcn"]
+
+[ext_resource type="Script" uid="uid://cyo60jmdo3g58" path="res://terminalSelections/upgradeSelection.gd" id="1_i1juw"]
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="2_i1juw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oak73"]
+atlas = ExtResource("2_i1juw")
+region = Rect2(0, 0, 400, 400)
+
+[resource]
+script = ExtResource("1_i1juw")
+selectionIcon = SubResource("AtlasTexture_oak73")
+titleLine = 32
+descriptionLine = 33
+dataName = "addHealth"
+metadata/_custom_type_script = "uid://cyo60jmdo3g58"

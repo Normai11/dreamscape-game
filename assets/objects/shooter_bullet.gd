@@ -4,7 +4,7 @@ extends Area2D
 
 @export var playerReference : Player
 @export var frameSize : Vector2 = Vector2(140, 140)
-@export var predictMult : Vector2 = Vector2(1.48, 3.5)
+@export var predictMult : Vector2 = Vector2(1.38, 3.5)
 @export var introTimer : float = 0.75
 @export var trackTimer : float = 3.0
 @export var shootTimer : float = 0.77
@@ -39,5 +39,5 @@ func _physics_process(delta: float) -> void:
 				if self.has_overlapping_bodies():
 					var getBodies = self.get_overlapping_bodies()
 					if getBodies[0] is Player:
-						print("ouchhhh nice pic tho")
+						playerReference.damage_player()
 				queue_free()

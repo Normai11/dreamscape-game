@@ -11,7 +11,7 @@ Disco shines an [color=red]extra beam on top of the player[/color] after attacki
 Lightshow
 Disco gains an [color=gold]additional ray of light[/color] per attack, up to 6.
 Screensaver
-Hex's windows [color=gold]slide across the screen[/color].
+Hex's windows [color=gold]slide across the screen[/color]. [color=green]Increases window lifetime and encounter cooldown[/color].
 Prosperity
 Hex will now open a [color=gold]marked window[/color]. Closing the window or letting it run will summon Flora. [color=red]Keep moving[/color] to let it prosper.
 Hijack
@@ -26,7 +26,9 @@ Portrait
 Snapshot's frame becomes taller. [color=pink]Exclusive with Landscape[/color]
 Brake Check
 Stoplyte [color=red]immediately attacks again[/color] after its first check. 
-hex swipe upgrade
-Hex windows now detect held clicks. Swiping across open windows while holding M1 closes them.
+Task Manager
+Hex windows now [color=green]detect held clicks[/color]. Swiping across open windows while [color=gold]holding M1 closes them[/color].
 Reroll
 %s Left.
+Extra Heart
+Lets you take an [color=green]additional hit[/color] from enemies.

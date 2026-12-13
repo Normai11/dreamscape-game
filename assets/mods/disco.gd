@@ -93,7 +93,7 @@ func add_commands() -> void:
 	Console.add_command("set_disco_time", set_disco_timer, ["float"], 1, "Sets current state's timer")
 
 func shift_position(customX : float = -1000.0) -> void:
-	var randPos : float = randf_range(screenRange.x, screenRange.y)
+	var randPos : float = GameManager.RNG.randf_range(screenRange.x, screenRange.y)
 	if customX != -1000.0:
 		shiftDir = (sign(targetPos - customX) if sign(targetPos - customX) != 0.0 else 1)
 		targetPos = customX
@@ -111,8 +111,8 @@ func summon_beam() -> void:
 	
 	spawn.beamNumber = realBeamNumber
 	spawn.beamLength = beamLength
-	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
-	spawn.beamAngle = randf_range(0.0, 350.0)
+	spawn.beamDirection = (true if GameManager.RNG.randi_range(0, 1) == 1 else false)
+	spawn.beamAngle = GameManager.RNG.randf_range(0.0, 350.0)
 	spawn.global_position = get_2D_position()
 	
 	firedBeams.append(spawn)
@@ -123,8 +123,8 @@ func summon_beam_bomb() -> void:
 	
 	spawn.beamNumber = realBeamNumber
 	spawn.beamLength = beamLength
-	spawn.beamDirection = (true if randi_range(0, 1) == 1 else false)
-	spawn.beamAngle = randf_range(0.0, 350.0)
+	spawn.beamDirection = (true if GameManager.RNG.randi_range(0, 1) == 1 else false)
+	spawn.beamAngle = GameManager.RNG.randf_range(0.0, 350.0)
 	spawn.expireTimer = 1.0
 	spawn.global_position = playerReference.global_position
 	

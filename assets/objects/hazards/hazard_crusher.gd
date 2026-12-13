@@ -68,4 +68,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_damager_body_entered(body: Node2D) -> void:
-	if body is Player: print("player CRUSHED!")
+	if body is Player: playerReference.damage_player()

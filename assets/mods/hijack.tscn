@@ -9,6 +9,7 @@ size = Vector2(100, 100)
 [node name="Hijack" type="Node2D" unique_id=512710744]
 script = ExtResource("1_88mtg")
 maxRange = Vector2(1250, 1250)
+killTime = 1.125
 
 [node name="Enabler" type="VisibleOnScreenNotifier2D" parent="." unique_id=1540208913]
 
