@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://c34ewj0v5hpdw"]
+
+[ext_resource type="Script" uid="uid://k1php2ihsd34" path="res://assets/roomGen/room.gd" id="1_w45iq"]
+[ext_resource type="PackedScene" uid="uid://bty8te0kwdj2t" path="res://assets/objects/trampoline.tscn" id="3_h55b1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxc0o"]
+resource_local_to_scene = true
+size = Vector2(1214, 488)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w45iq"]
+size = Vector2(745, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88u36"]
+size = Vector2(560, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h55b1"]
+size = Vector2(38, 302)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi6vw"]
+size = Vector2(1292, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7n1ye"]
+size = Vector2(38, 403)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rajs6"]
+size = Vector2(38, 161)
+
+[node name="testTrampoline" type="Node2D" unique_id=2000023286 node_paths=PackedStringArray("generationDetectArea", "editorObjects", "linkObj", "hijackSpawnLine")]
+script = ExtResource("1_w45iq")
+roomSize = Vector2(1214, 488)
+roomMargin = Vector2(40, 40)
+generationDetectArea = NodePath("genDetect")
+editorObjects = [NodePath("exit"), NodePath("enter")]
+linkObj = NodePath("exit")
+hijackSpawnLine = [NodePath("hijackSpawn")]
+metadata/_custom_type_script = "uid://k1php2ihsd34"
+
+[node name="genDetect" type="Area2D" parent="." unique_id=171815445]
+position = Vector2(644, 290)
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+
+[node name="size" type="CollisionShape2D" parent="genDetect" unique_id=1590149931]
+shape = SubResource("RectangleShape2D_uxc0o")
+debug_color = Color(0.61960787, 0, 0.43137255, 0.15686275)
+
+[node name="hijackSpawn" type="Line2D" parent="." unique_id=2113781785]
+position = Vector2(-79, -63)
+points = PackedVector2Array(854, 320, 981, 320)
+
+[node name="Trampoline" parent="." unique_id=1256292013 instance=ExtResource("3_h55b1")]
+position = Vector2(360, 526)
+setSize = Vector2(225, 20)
+
+[node name="obj" type="StaticBody2D" parent="." unique_id=387126780]
+position = Vector2(320, 552)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj" unique_id=1317388638]
+position = Vector2(50.5, 0)
+shape = SubResource("RectangleShape2D_w45iq")
+
+[node name="obj2" type="StaticBody2D" parent="." unique_id=1862583473]
+position = Vector2(966, 276)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj2" unique_id=1078125290]
+position = Vector2(42, 0)
+shape = SubResource("RectangleShape2D_88u36")
+
+[node name="obj3" type="StaticBody2D" parent="." unique_id=517061959]
+position = Vector2(746, 418)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj3" unique_id=249308187]
+shape = SubResource("RectangleShape2D_h55b1")
+
+[node name="obj4" type="StaticBody2D" parent="." unique_id=581645951]
+position = Vector2(647, 26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj4" unique_id=1215092672]
+shape = SubResource("RectangleShape2D_qi6vw")
+
+[node name="obj5" type="StaticBody2D" parent="." unique_id=1145232960]
+position = Vector2(17, 246)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj5" unique_id=1622510919]
+shape = SubResource("RectangleShape2D_7n1ye")
+
+[node name="obj6" type="StaticBody2D" parent="." unique_id=1969600498]
+position = Vector2(1269, 84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obj6" unique_id=1488123123]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_rajs6")
+
+[node name="exit" type="Marker2D" parent="." unique_id=1411992246]
+position = Vector2(1288, 257)
+
+[node name="enter" type="Marker2D" parent="." unique_id=1405188634]
+position = Vector2(0, 533)

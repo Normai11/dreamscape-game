@@ -10,3 +10,5 @@ func oneshot_action() -> void:
 			printerr("flipComponent: Subject parent is not Room")
 	else:
 		printerr("flipComponent: Subject does not exist. (no parent)")
+	
+	oneshotComplete.emit()

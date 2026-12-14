@@ -125,6 +125,7 @@ debug_color = Color(0.70196074, 0, 0, 0.41960785)
 
 [node name="piston" type="StaticBody2D" parent="." unique_id=472195250]
 position = Vector2(0, 26)
+collision_layer = 16
 
 [node name="shape" type="CollisionShape2D" parent="piston" unique_id=1408008040]
 shape = SubResource("RectangleShape2D_ch445")

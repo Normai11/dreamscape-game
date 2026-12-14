@@ -5,6 +5,7 @@ var player : Player
 func enter() -> void:
 	player = machine.get_parent()
 	player.velocity.y = -player.jumpHeight/1.25
+	player.jumped.emit()
 
 func physics_update(delta) -> void:
 	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta

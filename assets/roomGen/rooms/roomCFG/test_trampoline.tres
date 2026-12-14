@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoomConfiguration" format=3 uid="uid://jakola7m5cda"]
+
+[ext_resource type="PackedScene" uid="uid://c34ewj0v5hpdw" path="res://assets/roomGen/rooms/roomScenes/test_trampoline.tscn" id="1_tbt3b"]
+[ext_resource type="Script" uid="uid://k6pxcgrw3w0j" path="res://assets/roomGen/roomConfiguration.gd" id="1_uvgqp"]
+
+[resource]
+script = ExtResource("1_uvgqp")
+roomSize = Vector2(1214, 488)
+roomLinkPosition = Vector2(1288, 257)
+roomEnterPosition = Vector2(0, 533)
+roomScene = ExtResource("1_tbt3b")
+customMargin = Vector2(28, 28)
+metadata/_custom_type_script = "uid://k6pxcgrw3w0j"

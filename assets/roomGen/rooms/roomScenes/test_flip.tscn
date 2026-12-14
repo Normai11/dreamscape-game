@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://k1php2ihsd34" path="res://assets/roomGen/room.gd" id="1_ntp23"]
 [ext_resource type="Script" uid="uid://b6tv7t6i0kcvv" path="res://assets/objects/destroyable.gd" id="2_o5afo"]
 [ext_resource type="PackedScene" uid="uid://bevdr2d54pyyi" path="res://assets/objects/hazards/hazard_crusher.tscn" id="3_u1kry"]
+[ext_resource type="PackedScene" uid="uid://bty8te0kwdj2t" path="res://assets/objects/trampoline.tscn" id="4_gxriy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yo0td"]
 resource_local_to_scene = true
@@ -117,3 +118,6 @@ points = PackedVector2Array(461, 356, 223, 356)
 
 [node name="hijackSpawn2" type="Line2D" parent="." unique_id=432778682]
 points = PackedVector2Array(421, 931, 520, 931)
+
+[node name="Trampoline" parent="." unique_id=1256292013 instance=ExtResource("4_gxriy")]
+position = Vector2(725, 926)

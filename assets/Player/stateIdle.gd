@@ -31,4 +31,5 @@ func check_transitions() -> void:
 
 func jump() -> void:
 	if player.get_jump():
+		player.jumped.emit()
 		player.velocity.y = -player.jumpHeight

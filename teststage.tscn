@@ -7,12 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://bh1w36nsqvgsn" path="res://assets/roomGen/roomManager.tscn" id="7_abapv"]
 [ext_resource type="PackedScene" uid="uid://dwaxjnfisbepy" path="res://assets/objects/disco_beam.tscn" id="7_hcd8q"]
 [ext_resource type="Script" uid="uid://b6tv7t6i0kcvv" path="res://assets/objects/destroyable.gd" id="9_ajrww"]
-[ext_resource type="Script" uid="uid://mdu5d745wduf" path="res://assets/objects/interactable.gd" id="10_cs2e6"]
 [ext_resource type="PackedScene" uid="uid://c8blscgo2mbk5" path="res://assets/objects/exit_hatch.tscn" id="11_cs2e6"]
 [ext_resource type="PackedScene" uid="uid://bevdr2d54pyyi" path="res://assets/objects/hazards/hazard_crusher.tscn" id="11_p73gb"]
 [ext_resource type="PackedScene" uid="uid://barrfowqcvbgr" path="res://assets/objects/mod_terminal.tscn" id="12_aha85"]
 [ext_resource type="PackedScene" uid="uid://dfnj0pam7funi" path="res://assets/objects/multi_door.tscn" id="12_p73gb"]
 [ext_resource type="PackedScene" uid="uid://cshlqxe2gi4g3" path="res://assets/roomGen/rooms/roomScenes/test_saferoom.tscn" id="13_aha85"]
+[ext_resource type="PackedScene" uid="uid://bty8te0kwdj2t" path="res://assets/objects/trampoline.tscn" id="13_qw1jl"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_fc3n8"]
 viewport_path = NodePath("CanvasLayer/CanvasEnemies/SubViewport")
@@ -28,9 +28,6 @@ resource_local_to_scene = true
 size = Vector2(744, 276)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fpwpd"]
-size = Vector2(52, 178)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs2e6"]
 size = Vector2(52, 178)
 
 [node name="teststage" type="Node2D" unique_id=109890452]
@@ -88,6 +85,11 @@ scale = Vector2(-1, 1)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4" unique_id=56400639]
 polygon = PackedVector2Array(-450, -418, -547, -76, -87, -76)
 
+[node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
+z_index = 1
+position = Vector2(-1132, 1150)
+doBonkPenalty = true
+
 [node name="roomManager" parent="." unique_id=1508716217 instance=ExtResource("7_abapv")]
 position = Vector2(-506, 1199)
 trialInterval = 5
@@ -101,10 +103,6 @@ shape = SubResource("RectangleShape2D_aha85")
 
 [node name="modTerminal" parent="test_saferoom" index="11" unique_id=1733532038]
 sandbox = true
-
-[node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
-position = Vector2(-1206, 1140)
-doBonkPenalty = true
 
 [node name="advCamera" type="Camera2D" parent="." unique_id=1112012548 node_paths=PackedStringArray("cameraTarget")]
 limit_enabled = false
@@ -138,17 +136,6 @@ requiredStateName = "slide"
 shape = SubResource("RectangleShape2D_fpwpd")
 debug_color = Color(0.8678633, 0.0005458027, 0.85710365, 0.41960785)
 
-[node name="StaticBody2D7" type="StaticBody2D" parent="." unique_id=1405931331]
-position = Vector2(-839, 464)
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("10_cs2e6")
-interactPrompt = "my butt itch"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7" unique_id=384143177]
-shape = SubResource("RectangleShape2D_cs2e6")
-debug_color = Color(0.8666667, 0.7109375, 0, 0.41960785)
-
 [node name="exitHatch" parent="." unique_id=1584370356 instance=ExtResource("11_cs2e6")]
 position = Vector2(-241, 514)
 
@@ -177,5 +164,12 @@ position = Vector2(2951, -187)
 [node name="modTerminal" parent="." unique_id=1337155514 instance=ExtResource("12_aha85")]
 position = Vector2(-1921, 137)
 shopOrder = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="Trampoline" parent="." unique_id=1256292013 instance=ExtResource("13_qw1jl")]
+position = Vector2(880, 196)
+
+[node name="Trampoline2" parent="." unique_id=889957734 instance=ExtResource("13_qw1jl")]
+position = Vector2(1147, 89)
+setSize = Vector2(200, 200)
 
 [editable path="test_saferoom"]

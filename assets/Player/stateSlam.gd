@@ -12,7 +12,7 @@ func enter() -> void:
 	player.set_collision_mask_value(4, false)
 
 func physics_update(delta) -> void:
-	player.breakDetect.get_child(0).shape.size = Vector2(player.minBreakSize.x, clampf(abs(player.velocity.y/6.5) - 100, player.minBreakSize.y, INF))
+	player.breakDetect.get_child(0).shape.size = Vector2(player.minBreakSize.x, clampf(abs(player.velocity.y/8.5) - 100, player.minBreakSize.y, INF))
 	if player.breakDetect.has_overlapping_bodies():
 		var collider = player.breakDetect.get_overlapping_bodies()[0]
 		if collider is Destroyable:
@@ -22,6 +22,10 @@ func physics_update(delta) -> void:
 				player.set_collision_mask_value(4, true)
 		elif collider is GateTrigger:
 			collider.trigger()
+	if player.breakDetect.has_overlapping_areas():
+		var collider = player.breakDetect.get_overlapping_areas()[0]
+		if collider.has_method(&"smash"):
+			collider.smash(player)
 	
 	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
 	player.move_and_slide()

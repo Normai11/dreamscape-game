@@ -1,5 +1,7 @@
 class_name Player
 extends CharacterBody2D
+signal jumped
+signal usedAbility
 
 @onready var gui : PackedScene = preload("res://menus/in-game/player_gui.tscn")
 @onready var stateMachine : StateMachine = $StateMachine
@@ -71,6 +73,9 @@ func add_gui_scene() -> void:
 
 func _physics_process(delta: float) -> void:
 	debug_junk()
+	if curITime <= 0.0:
+		modulate.a = 1.0
+		set_collision_mask_value(5, true)
 	
 	curITime -= delta
 	interactRay.target_position.x = interactRayLength * direction
@@ -86,6 +91,8 @@ func damage_player() -> void:
 	if curITime <= 0.0:
 		health -= 1
 		curITime = invincibilityTime
+		set_collision_mask_value(5, false)
+		modulate.a = 0.5
 		print("Player hit")
 
 func saferoom(safe : bool) -> void:

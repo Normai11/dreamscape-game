@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://cf0hmnpo146eq" path="res://assets/statusEffects/effectManager.gd" id="14_2p6bb"]
 [ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="15_vh163"]
 [ext_resource type="Texture2D" uid="uid://bj2akvr3sosna" path="res://assets/statusEffects/statusAtlas.png" id="16_dsyla"]
+[ext_resource type="Script" uid="uid://dci2q6cchq312" path="res://assets/Player/move_component.gd" id="17_kl2ib"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_674bt"]
 radius = 14.0
@@ -170,3 +171,7 @@ metadata/_custom_type_script = "uid://bpw16dd11n7qd"
 [node name="EffectManager" type="Node" parent="." unique_id=1998018567]
 script = ExtResource("14_2p6bb")
 iconList = Array[AtlasTexture]([SubResource("AtlasTexture_vh163"), SubResource("AtlasTexture_8cl7y")])
+
+[node name="moveComponent" type="Node" parent="." unique_id=1725177676 node_paths=PackedStringArray("player")]
+script = ExtResource("17_kl2ib")
+player = NodePath("..")

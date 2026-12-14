@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://odydni6le6wt"]
+
+[ext_resource type="Script" uid="uid://bkhdqwowm4fqu" path="res://assets/components/sizeable_object_component.gd" id="1_n7f5f"]
+
+[node name="resizeObjectComponent" type="Node" unique_id=886819994]
+script = ExtResource("1_n7f5f")
+metadata/_custom_type_script = "uid://bbpbwet3jr7t8"
