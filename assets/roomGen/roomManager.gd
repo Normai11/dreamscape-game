@@ -31,11 +31,14 @@ var drawFill : bool = false
 var genDirection : int = 1
 var drawshapelist : Array[Rect2]
 
-var roomCFGlist : Array[RoomConfiguration] = []
-var trialRoomList : Array[RoomConfiguration] = []
-var exitRoomList : Array[RoomConfiguration] = []
-var saferoomList : Array[RoomConfiguration] = []
-var roomWeights : Array[float] = []
+# {roomCFG : [roomType, zoneRestriction, genChance]}
+var roomData : Dictionary[RoomConfiguration, Array] = {}
+var validZoneRooms : Array[RoomConfiguration] = []
+var validRoomWeights : Array[float] = []
+#var trialRoomList : Array[RoomConfiguration] = []
+#var exitRoomList : Array[RoomConfiguration] = []
+#var saferoomList : Array[RoomConfiguration] = []
+#var roomWeights : Array[float] = []
 var instantiatedRoomList : Array[Room] = []
 
 func _ready() -> void:
@@ -44,10 +47,10 @@ func _ready() -> void:
 	
 	RNG = GameManager.RNG
 	GameManager.roomManager = self
+	GameManager.vitalsChanged.connect(get_valid_zone_rooms)
 	spaceState = get_world_2d().direct_space_state
-	roomCFGlist = get_roomCFGs()
-	for room in roomCFGlist:
-		roomWeights.append(room.generationChance)
+	get_roomData()
+	get_valid_zone_rooms()
 	
 	add_commands()
 	
@@ -74,7 +77,6 @@ func _physics_process(delta: float) -> void:
 
 func add_commands() -> void:
 	Console.add_command("generate_rooms", generate_rooms, [], 0, "Calls the RoomManager to start generating rooms")
-	Console.add_command("set_genPos", set_marker_pos, ["x", "y"], 2, "Sets the generation starting position")
 	Console.add_command("activate_punishment", begin_punishment)
 
 func begin_punishment() -> void:
@@ -89,8 +91,10 @@ func end_punishment() -> void:
 	punishmentActive = false
 
 func roll_room() -> RoomConfiguration:
-	if roomCFGlist:
-		return roomCFGlist[RNG.rand_weighted(roomWeights)]
+	if validZoneRooms:
+		var filteredValidRooms : Array[RoomConfiguration] = validZoneRooms.duplicate().filter(filter_roomNormals)
+		var roomWeights : Array = filteredValidRooms.duplicate().map(func(room : RoomConfiguration): return room.generationChance)
+		return filteredValidRooms[RNG.rand_weighted(roomWeights)]
 	else:
 		return null
 
@@ -98,54 +102,41 @@ func generate_rooms() -> void:
 	Console.print_info("Generating rooms... maxAttempts: %d | roomNum: %d, Seed: %d" % [maxAttempts, roomNum, RNG.seed])
 	
 	cleanup_old_rooms()
+	var trialRoomList : Array[RoomConfiguration] = validZoneRooms.duplicate().filter(filter_roomTrials)
+	var validNormalRooms : Array[RoomConfiguration] = validZoneRooms.duplicate().filter(filter_roomNormals)
+	var totalSuccess : int = 0
 	
-	var successes : int = 0
 	for room in roomNum:
-		var roomReference : RoomConfiguration = roll_room()
+		await get_tree().process_frame
+		var roomReference : RoomConfiguration
+		print(room)
 		if room % trialInterval == 0 && room > 0:
 			roomReference = trialRoomList[RNG.randi_range(0, trialRoomList.size() - 1)]
-		var calcFinalPos : Vector2 = Vector2.ZERO
-		calcFinalPos = calculate_final_pos(roomReference)
-		var physicsQuery = set_query_data(roomReference, calcFinalPos)
-		#printerr(genDirection)
+			if verify_room_placement(roomReference):
+				place_room(roomReference)
+				totalSuccess += 1
+				continue
 		
-		var attempts : int = 0
-		var result = spaceState.intersect_shape(physicsQuery)
-		while result:
-			attempts += 1
-			if attempts > maxAttempts:
-				break
-			#print(attempts)
-			
-			if attempts <= roomCFGlist.size() - 1:
-				roomReference = roomCFGlist[attempts]
-			else:
-				break
-			calcFinalPos = calculate_final_pos(roomReference)
-			physicsQuery = set_query_data(roomReference, calcFinalPos)
-			
-			result = spaceState.intersect_shape(physicsQuery)
-			await get_tree().process_frame
-		
-		if !result:
+		var successes : Array[RoomConfiguration] = validNormalRooms.filter(verify_room_placement)
+		if !successes.is_empty():
+			roomReference = successes[RNG.randi_range(0, successes.size()-1)]
 			place_room(roomReference)
-			successes += 1
-			drawFill = false
+			totalSuccess += 1
 		else:
-			drawFill = true
-		#print(result)
-		#var drawRect = Rect2((posMarker.position + calcFinalPos) - roomReference.roomSize/2, physicsQuery.shape.size)
-		#drawshapelist.append(drawRect)
-		#queue_redraw()
-	Console.print_info("Generation finished! Rooms placed: %d / %d" % [successes, roomNum])
+			printerr("NO ROOMS????????? SUUCCESS?????? WHAT")
+			break
+	
+	Console.print_info("Generation finished! Rooms placed: %d / %d" % [totalSuccess, roomNum])
 	
 	place_exit()
 	cleanup_room_areas()
 	generated.emit()
 
 func place_exit() -> void:
-	var exitRoom = exitRoomList[RNG.randi_range(0, exitRoomList.size() - 1)]
-	var saferoom = saferoomList[RNG.randi_range(0, saferoomList.size() - 1)]
+	var filteredExit : Array[RoomConfiguration] = validZoneRooms.duplicate().filter(filter_roomExits)
+	var filteredSaferooms : Array[RoomConfiguration] = validZoneRooms.duplicate().filter(filter_roomSaferooms)
+	var exitRoom = filteredExit[RNG.randi_range(0, filteredExit.size()-1)]
+	var saferoom = filteredSaferooms[RNG.randi_range(0, filteredSaferooms.size()-1)]
 	#var calcFinalPos : Vector2 = calculate_final_pos(exitRoom)
 	place_room(exitRoom)
 	genDirection = (saferoom.forceGenDirection if saferoom.forceGenDirection != 0 else genDirection)
@@ -170,6 +161,14 @@ func cleanup_old_rooms() -> void:
 	
 	for room in killQueue:
 		instantiatedRoomList.erase(room)
+
+func verify_room_placement(room : RoomConfiguration) -> bool:
+	var calcFinalPos : Vector2 = Vector2.ZERO
+	calcFinalPos = calculate_final_pos(room)
+	var physicsQuery = set_query_data(room, calcFinalPos)
+	
+	var result = spaceState.intersect_shape(physicsQuery)
+	return result.is_empty()
 
 func set_query_data(roomReference : RoomConfiguration, calculated : Vector2) -> PhysicsShapeQueryParameters2D:
 	var query : PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
@@ -215,27 +214,43 @@ func place_room(data : RoomConfiguration) -> void:
 		#if doRegularCleanup:
 			#cleanup_room_areas()
 
-func get_roomCFGs() -> Array[RoomConfiguration]:
+func get_roomData() -> void:
 	var search := DirAccess.open(searchPath)
 	var files := search.get_files()
-	var returningArray : Array[RoomConfiguration]
 	for file in files:
 		var loadCheck = load(searchPath + "/" + file)
+		
 		if loadCheck is RoomConfiguration:
-			if loadCheck.roomType == 1:
-				trialRoomList.append(loadCheck)
-			elif loadCheck.roomType == 2:
-				exitRoomList.append(loadCheck)
-			elif loadCheck.roomType == 3:
-				saferoomList.append(loadCheck)
-			else:
-				returningArray.append(loadCheck)
+			roomData[loadCheck as RoomConfiguration] = [loadCheck.roomType, loadCheck.zoneRestriction, loadCheck.generationChance]
 		else:
 			loadCheck.free()
-	return returningArray
 
-func set_marker_pos(x : String, y : String) -> void:
-	posMarker.global_position = Vector2(float(x), float(y))
+func get_valid_zone_rooms() -> void:
+	if roomData.values():
+		for data in roomData:
+			if data.zoneRestriction <= GameManager.gameZone:
+				validZoneRooms.append(data)
+				validRoomWeights.append(data.generationChance)
+
+func filter_roomSaferooms(room : RoomConfiguration) -> bool:
+	if room.roomType == 3:
+		return true
+	else: return false
+	
+func filter_roomExits(room : RoomConfiguration) -> bool:
+	if room.roomType == 2:
+		return true
+	else: return false
+
+func filter_roomTrials(room : RoomConfiguration) -> bool:
+	if room.roomType == 1:
+		return true
+	else: return false
+
+func filter_roomNormals(room : RoomConfiguration) -> bool:
+	if room.roomType == 0:
+		return true
+	else: return false
 
 func _draw() -> void:
 	for i in drawshapelist:

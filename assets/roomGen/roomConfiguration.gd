@@ -19,6 +19,6 @@ enum roomTypes {
 @export_group("Identity")
 @export var roomType = roomTypes.NORMAL
 @export var roomScene : PackedScene
-@export var zoneRestriction : Array[int]
+@export var zoneRestriction : int = 0
 @export var customMargin : Vector2
 @export_range(0.0, 1.0, 0.1) var generationChance : float = 0.5

@@ -1,6 +1,6 @@
 extends Node
 signal saferoom
-
+signal vitalsChanged
 
 @onready var terminal = preload("res://menus/in-game/terminal_menu.tscn")
 
@@ -19,6 +19,7 @@ var modTrack : Dictionary[String, Array]
 var upgrdTrack : Dictionary[String, Array]
 var gameMods : Array[String] = []
 var gameUpgrades : Array[String] = []
+var gameZone : int = 0
 var scenePlayer : Player
 var sceneCanvas : CanvasLayer
 var sceneScreenies : SubViewport
@@ -34,6 +35,7 @@ func update_sceneVitals() -> void:
 			for child in node.find_children("*", "", true):
 				if child is SubViewport:
 					sceneScreenies = child
+	vitalsChanged.emit()
 
 func get_modifier_selections() -> Dictionary[String, TerminalSelection]:
 	var search := DirAccess.open(searchPath)
@@ -88,6 +90,7 @@ func add_commands() -> void:
 	Console.add_command("add_mod", mod_console, ["String"], 1)
 	Console.add_command("add_upgrd", upgrd_console, ["String"], 1)
 	Console.add_command("set_time", set_timer, ["float"], 1)
+	Console.add_command("set_zone", change_zone, ["int"], 1)
 
 func saferoom_trigger(enter : bool) -> void:
 	isSaferoom = enter
@@ -214,3 +217,8 @@ func test_terminal() -> void:
 func set_timer(time : String) -> void:
 	var realTime = float(time)
 	curTimer = realTime
+
+func change_zone(zone : String) -> void:
+	var realZone = int(zone)
+	gameZone = realZone
+	vitalsChanged.emit()
