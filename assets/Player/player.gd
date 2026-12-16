@@ -4,6 +4,7 @@ signal jumped
 signal usedAbility
 
 @onready var gui : PackedScene = preload("res://menus/in-game/player_gui.tscn")
+@onready var pauseMenu : PackedScene = preload("res://menus/in-game/pause_menu.tscn")
 @onready var stateMachine : StateMachine = $StateMachine
 @onready var effectManager : EffectManager = $EffectManager
 @onready var collisionStand : CollisionShape2D = $Stand
@@ -18,6 +19,7 @@ signal usedAbility
 @export var health : int = 1
 @export var coyoteFrames : int = 4
 @export_group("Movement")
+@export var sprinting : bool = false
 @export var acceleration : float = 10.0
 @export var deceleration : float = 10.0
 @export var airMultiplier : float = 0.122
@@ -43,6 +45,7 @@ signal usedAbility
 const minBreakSize : Vector2 = Vector2(75, 64)
 const interactRayLength : float = 80.0
 
+var pauseCD : bool = false
 var direction : int = 1
 var curCoyote : int = 0
 var abilityUsed : bool = false
@@ -73,6 +76,8 @@ func add_gui_scene() -> void:
 
 func _physics_process(delta: float) -> void:
 	debug_junk()
+	setting_specifics()
+	
 	if curITime <= 0.0:
 		modulate.a = 1.0
 		set_collision_mask_value(5, true)
@@ -86,6 +91,20 @@ func _physics_process(delta: float) -> void:
 			if collider is Interactable:
 				if Input.is_action_just_pressed("interact"):
 					collider._interacted()
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("pause") && !pauseCD:
+		GameManager.sceneCanvas.add_child(pauseMenu.instantiate())
+		pauseCD = true
+		return
+	pauseCD = false
+
+func setting_specifics() -> void:
+	if DataStore.cfgData["toggleSprint"]:
+		if Input.is_action_just_pressed("sprint"):
+			sprinting = !sprinting
+	else:
+		sprinting = Input.is_action_pressed("sprint")
 
 func damage_player() -> void:
 	if curITime <= 0.0:
@@ -118,6 +137,12 @@ func get_can_interact() -> bool:
 
 func get_jump() -> bool:
 	if is_on_floor() or curCoyote >= 0:
+		return true
+	else:
+		return false
+
+func get_sprint() -> bool:
+	if sprinting:
 		return true
 	else:
 		return false

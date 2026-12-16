@@ -10,11 +10,10 @@ const searchPath : String = "res://assets/roomGen/rooms/roomCFG/"
 @export var generateOnReady : bool = false
 @export var generationPosition : Vector2 = Vector2.ZERO
 @export_group("Conditions")
-@export var doRegularCleanup : bool = false
 ## How many saferooms to generate before cleaning up old rooms.
 @export var cleanupInterval : int = 1
 @export var trialInterval : int = 14
-@export var maxAttempts : int = 32
+@export var maxAttempts : int = 256
 @export var roomNum : int = 5
 @export_group("Overclock Punishment")
 @export var punishmentPurgePercent : float = 0.4

@@ -76,6 +76,8 @@ func handle_modSelection_selected(object : modifierButton) -> void:
 		selectedOrigin = selectedMod.position
 
 func confirm_selection() -> void:
+	if selectedMod == null:
+		return
 	if selectedMod.displayProperty == &"curReroll":
 		reroll_selection()
 		return
@@ -99,7 +101,6 @@ func confirm_selection() -> void:
 func sandbox_selections() -> void:
 	var allMods = GameManager.modFiles.values().duplicate()
 	allMods.append_array(GameManager.upgradeFiles.values().duplicate())
-	print(allMods)
 	
 	for mod in allMods:
 		var button : modifierButton = modbutton.instantiate()

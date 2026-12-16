@@ -10,7 +10,8 @@ const cfgPath : String = "user://settings.cfg"
 	"upgrades" : []
 }
 @export var cfgData : Dictionary = {
-	"lang" : "EN"
+	"lang" : "EN",
+	"toggleSprint" : true
 }
 
 @export var curLanguage : int = 0

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bj21m0b6qc1yg"]
+
+[ext_resource type="Script" uid="uid://dg3xj3cbo26xt" path="res://menus/in-game/pause_menu.gd" id="1_638rt"]
+[ext_resource type="PackedScene" uid="uid://brhjuahj0qfqe" path="res://assets/ui/hoverBox.tscn" id="2_abel4"]
+
+[node name="pauseMenu" type="Control" unique_id=1315525241]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_638rt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=972787654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.14)
+
+[node name="Mods" type="VBoxContainer" parent="." unique_id=284224377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 513.0
+offset_top = 16.0
+offset_right = -30.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="enemy" type="GridContainer" parent="Mods" unique_id=1193567360]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 6
+
+[node name="upgrade" type="GridContainer" parent="Mods" unique_id=268907195]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 6
+
+[node name="Selections" type="Panel" parent="." unique_id=1299372908]
+layout_mode = 0
+offset_right = 485.0
+offset_bottom = 648.0
+
+[node name="Play" type="Button" parent="Selections" unique_id=1542896755]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 243.0
+offset_right = 212.0
+offset_bottom = 302.0
+text = "continue"
+
+[node name="hoverBox" parent="." unique_id=423209973 instance=ExtResource("2_abel4")]
+z_index = 3
+layout_mode = 1
+offset_left = 582.0
+offset_top = 116.0
+offset_right = -137.0
+offset_bottom = -32.0
+
+[connection signal="pressed" from="Selections/Play" to="." method="_on_play_pressed"]

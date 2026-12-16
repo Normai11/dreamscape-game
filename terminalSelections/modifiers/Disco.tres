@@ -16,5 +16,5 @@ selectionIcon = SubResource("AtlasTexture_wfhrl")
 titleLine = 2
 descriptionLine = 3
 dataName = "disco"
-maxStack = 2
+maxStack = 4
 metadata/_custom_type_script = "uid://cayc5beuou1yo"

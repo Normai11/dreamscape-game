@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var timer : Timer = $Timer
 
-@export var expireTimer : float = 0.7
+@export var expireTimer : float = 0.77
 @export var beamNumber : int = 3
 @export var beamLength : float = 2500.0
 @export var beamThickness : float = 15.0

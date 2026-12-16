@@ -7,7 +7,7 @@ func enter() -> void:
 
 func physics_update(delta) -> void:
 	player.curCoyote -= 1
-	var moveSpeed : float = (player.baseSpeed * player.effectManager.totalWalkspdMult if !Input.is_action_pressed("sprint") else player.baseSprint * player.effectManager.totalRunspdMult)
+	var moveSpeed : float = (player.baseSpeed * player.effectManager.totalWalkspdMult if !player.get_sprint() else player.baseSprint * player.effectManager.totalRunspdMult)
 	var velocityWeight : float = delta * (player.acceleration if player.get_input() else player.deceleration) * (player.airMultiplier if !player.is_on_floor() else 1.0)
 	
 	player.velocity.y += (player.gravity * player.effectManager.totalJumpMult) * delta
@@ -15,7 +15,7 @@ func physics_update(delta) -> void:
 		jump()
 	if !Input.is_action_pressed("jump") && !player.is_on_floor():
 		player.velocity.y = lerp(player.velocity.y, player.gravity, 0.02)
-		if Input.is_action_pressed("sprint") && player.get_input():
+		if player.get_sprint() && player.get_input():
 			moveSpeed += player.bHopAdditive
 	if player.is_on_floor():
 		player.curCoyote = player.coyoteFrames
@@ -32,7 +32,7 @@ func check_transitions() -> void:
 	if !player.get_input():
 		transitioned.emit(self, "idle")
 	if Input.is_action_pressed("crouch"):
-		if Input.is_action_pressed("sprint") && player.is_on_floor():
+		if player.get_sprint() && player.is_on_floor():
 			transitioned.emit(self, "slide")
 		else:
 			transitioned.emit(self, "crouch")

@@ -16,3 +16,6 @@ extends Resource
 @export var dependencies : Array[String]
 ## Case-sensitive dataName
 @export var exclusiveWith : Array[String]
+
+func get_text() -> Array[int]:
+	return [titleLine, descriptionLine]

@@ -87,12 +87,13 @@ polygon = PackedVector2Array(-450, -418, -547, -76, -87, -76)
 
 [node name="Player" parent="." unique_id=692287280 instance=ExtResource("1_i4mmp")]
 z_index = 1
-position = Vector2(-1132, 1150)
+position = Vector2(-1207, 1150)
 doBonkPenalty = true
 
 [node name="roomManager" parent="." unique_id=1508716217 instance=ExtResource("7_abapv")]
 position = Vector2(-506, 1199)
 trialInterval = 5
+maxAttempts = 32
 roomNum = 50
 
 [node name="test_saferoom" parent="." unique_id=718704156 instance=ExtResource("13_aha85")]
@@ -144,22 +145,22 @@ position = Vector2(-719, 514)
 doorType = 0
 
 [node name="hazardCrusher" parent="." unique_id=821697792 instance=ExtResource("11_p73gb")]
-position = Vector2(1492, -187)
+position = Vector2(205, -897)
 
 [node name="hazardCrusher2" parent="." unique_id=1901520502 instance=ExtResource("11_p73gb")]
-position = Vector2(1781, -187)
+position = Vector2(494, -897)
 
 [node name="hazardCrusher3" parent="." unique_id=965621785 instance=ExtResource("11_p73gb")]
-position = Vector2(2074, -187)
+position = Vector2(787, -897)
 
 [node name="hazardCrusher4" parent="." unique_id=208724219 instance=ExtResource("11_p73gb")]
-position = Vector2(2369, -187)
+position = Vector2(1082, -897)
 
 [node name="hazardCrusher5" parent="." unique_id=1964633665 instance=ExtResource("11_p73gb")]
-position = Vector2(2658, -187)
+position = Vector2(1371, -897)
 
 [node name="hazardCrusher6" parent="." unique_id=1749100424 instance=ExtResource("11_p73gb")]
-position = Vector2(2951, -187)
+position = Vector2(1664, -897)
 
 [node name="modTerminal" parent="." unique_id=1337155514 instance=ExtResource("12_aha85")]
 position = Vector2(-1921, 137)

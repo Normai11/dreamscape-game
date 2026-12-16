@@ -98,7 +98,7 @@ position = Vector2(0, 356)
 position = Vector2(0, 932)
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=88111586]
-position = Vector2(679, 378)
+position = Vector2(553, 28)
 rotation = 1.5707964
 collision_layer = 8
 collision_mask = 0

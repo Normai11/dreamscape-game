@@ -6,8 +6,8 @@ extends Node2D
 
 @export var roomParent : Room
 @export var playerReference : Player
-@export var maxRange : Vector2 = Vector2(500, 500)
-@export var killTime : float = 1.63
+@export var maxRange : Vector2 = Vector2(800, 800)
+@export var killTime : float = 2
 
 var roomFlipped : bool = false
 var curState : int
@@ -31,7 +31,7 @@ func _ready() -> void:
 	
 	#playerReference = get_tree().current_scene.find_child("Player")
 	
-	enabler.rect = Rect2(maxRange/-2, maxRange)
+	enabler.rect = Rect2(maxRange, maxRange)
 
 func _physics_process(delta: float) -> void:
 	playerDetect.target_position = -(playerDetect.global_position - playerReference.global_position)

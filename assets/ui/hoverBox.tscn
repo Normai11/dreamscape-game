@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://brhjuahj0qfqe"]
+
+[ext_resource type="Script" uid="uid://buwn21yoj8ml" path="res://assets/ui/hover_box.gd" id="1_v75yp"]
+
+[node name="hoverBox" type="Control" unique_id=423209973]
+custom_maximum_size = Vector2(433, 500)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -719.0
+offset_bottom = -148.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_behavior_recursive = 1
+script = ExtResource("1_v75yp")
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=318316430]
+custom_maximum_size = Vector2(433, 500)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+bbcode_enabled = true
+text = "asasasasas"
+fit_content = true
+
+[node name="Bg" type="Panel" parent="Text" unique_id=1405914457]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1

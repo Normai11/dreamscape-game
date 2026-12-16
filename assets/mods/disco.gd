@@ -5,15 +5,17 @@ extends ModifierEnemy
 
 @export var screenOrigin : Vector2 = Vector2(1000, 100)
 @export var screenRange : Vector2 = Vector2(150, 1000)
-@export var stackMultiplier : float = 1.33
+@export var stackMultiplier : float = 1.56
 @export var appearInterval : float = 20.37
 @export var dropDuration : float = 0.667
 @export var fireCount : int = 3
-@export var fireCooldown : float = 0.55
+@export var fireCooldown : float = 0.74
 @export var beamNumber : int = 4
 @export var beamLength : float = 2500.0
+@export var beamExpiry : float = 0.77
 @export var shiftDir : int = 1
 
+var realExpireLength : float = 0.77
 var realBeamNumber : int = 4
 var realFireCount : int = 3
 var realAppearInterval : float = 20.37
@@ -34,6 +36,7 @@ func _mod_reset() -> void:
 	realAppearInterval = appearInterval - ((curStack - 1) * stackMultiplier)
 	stateTimer = realAppearInterval
 	realFireCount = fireCount + (curStack - 1)
+	realExpireLength = beamExpiry - ((curStack - 1) * stackMultiplier)
 	beamsFired = 0
 	curState = 0
 	kill_beams()
@@ -125,7 +128,7 @@ func summon_beam_bomb() -> void:
 	spawn.beamLength = beamLength
 	spawn.beamDirection = (true if GameManager.RNG.randi_range(0, 1) == 1 else false)
 	spawn.beamAngle = GameManager.RNG.randf_range(0.0, 350.0)
-	spawn.expireTimer = 1.0
+	spawn.expireTimer = 1.3
 	spawn.global_position = playerReference.global_position
 	
 	firedBeams.append(spawn)

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://nd3mb4ohdmmx"]
+
+[ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="1_5ddoh"]
+[ext_resource type="Script" uid="uid://cxm1nlbyau40k" path="res://menus/in-game/pause_mod_display.gd" id="2_erg8c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc3n8"]
+atlas = ExtResource("1_5ddoh")
+region = Rect2(0, 0, 400, 400)
+
+[node name="pauseModDisplay" type="TextureRect" unique_id=2076679980]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 100.0
+offset_bottom = 100.0
+texture = SubResource("AtlasTexture_fc3n8")
+expand_mode = 1
+script = ExtResource("2_erg8c")
+
+[node name="stack" type="Label" parent="." unique_id=1302295479]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "#"
+horizontal_alignment = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
