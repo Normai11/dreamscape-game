@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ctll2jx2tqa0e"]
+
+[ext_resource type="Script" uid="uid://qq4jit6yy2gl" path="res://assets/mods/tracker.gd" id="1_8ii62"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_lxdtc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc3n8"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fc3n8"]
+radius = 56.22277
+
+[node name="Tracker" type="CharacterBody2D" unique_id=1898297322]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_8ii62")
+
+[node name="ShutUp" type="CollisionShape2D" parent="." unique_id=1572608942]
+shape = SubResource("RectangleShape2D_fc3n8")
+disabled = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=263471304]
+collision_layer = 0
+collision_mask = 2
+
+[node name="shape" type="CollisionShape2D" parent="Hurtbox" unique_id=215769538]
+shape = SubResource("CircleShape2D_fc3n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Pin" type="Sprite2D" parent="." unique_id=1146320449]
+scale = Vector2(0.23437501, 0.234375)
+texture = ExtResource("1_lxdtc")

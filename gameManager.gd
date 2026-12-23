@@ -1,9 +1,10 @@
 extends Node
 signal saferoom
-signal vitalsChanged
+signal updated_vitals
 
 @onready var terminal = preload("res://menus/in-game/terminal_menu.tscn")
 
+@export var gameParent : Node
 @export var roomManager : RoomManager
 @export var rerollBonus : int = 0
 @export var levelTimer : float = 120.0
@@ -27,7 +28,10 @@ var isSaferoom : bool = true
 var RNG : RandomNumberGenerator = RandomNumberGenerator.new()
 
 func update_sceneVitals() -> void:
-	for node in get_tree().current_scene.get_children():
+	if !gameParent:
+		gameParent = get_tree().current_scene
+	
+	for node in gameParent.get_children():
 		if node is Player:
 			scenePlayer = node
 		elif node is CanvasLayer:
@@ -35,7 +39,8 @@ func update_sceneVitals() -> void:
 			for child in node.find_children("*", "", true):
 				if child is SubViewport:
 					sceneScreenies = child
-	vitalsChanged.emit()
+	
+	updated_vitals.emit()
 
 func get_modifier_selections() -> Dictionary[String, TerminalSelection]:
 	var search := DirAccess.open(searchPath)
@@ -221,4 +226,4 @@ func set_timer(time : String) -> void:
 func change_zone(zone : String) -> void:
 	var realZone = int(zone)
 	gameZone = realZone
-	vitalsChanged.emit()
+	updated_vitals.emit()

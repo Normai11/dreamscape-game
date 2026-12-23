@@ -1,4 +1,5 @@
 extends Control
+signal quit
 
 @onready var cdTimer : Timer = $switchCooldown
 @onready var modbutton : PackedScene = preload("res://menus/in-game/modSelectButton.tscn")
@@ -12,12 +13,6 @@ extends Control
 var modQueue : Array[String] = []
 var selectedMod : modifierButton = null
 var selectedOrigin : Vector2 = Vector2.ZERO
-
-func _on_button_4_pressed() -> void:
-	#for mod in modQueue:
-		#GameManager.add_mod(mod)
-	GameManager.refresh_mods()
-	queue_free()
 
 func debugaddline(text : String) -> void:
 	$Label.text = $Label.text + "\n%s" % text
@@ -117,7 +112,7 @@ func switch_shop() -> void:
 		sandbox_selections()
 	else:
 		if parentObject.curShop > parentObject.shopOrder.size() - 1:
-			_on_button_4_pressed() #temp function
+			quit_menu()
 		else:
 			if parentObject.shopOrder[parentObject.curShop] == 1:
 				parentObject.roll_upgrades()
@@ -142,3 +137,8 @@ func reroll_selection() -> void:
 		1:
 			parentObject.roll_upgrades()
 			add_selections(parentObject.upgradeSelection)
+
+func quit_menu() -> void:
+	quit.emit()
+	GameManager.refresh_mods()
+	queue_free()

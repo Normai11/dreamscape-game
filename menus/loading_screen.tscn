@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bgsbn0b470tlw"]
+
+[ext_resource type="Script" uid="uid://mr1csyy1onve" path="res://menus/loading_screen.gd" id="1_eg4ge"]
+
+[node name="LoadingScreen" type="Control" unique_id=75928145]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eg4ge")
+
+[node name="bg" type="ColorRect" parent="." unique_id=1394082952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="statusText" type="Label" parent="." unique_id=1417480457]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 598.0
+offset_right = 87.0
+offset_bottom = 621.0
+text = "LOADING..."
+
+[node name="statusBar" type="ProgressBar" parent="." unique_id=2146429203]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.001
+show_percentage = false
+indeterminate = true
+editor_preview_indeterminate = true

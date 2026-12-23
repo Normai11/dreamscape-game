@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4pgtmg4uhrdl"]
+
+[ext_resource type="Script" uid="uid://c18ojcixprvuv" path="res://assets/components/hover_text_component.gd" id="1_xga5a"]
+
+[node name="hoverTextComponent" type="Node" unique_id=685564457]
+script = ExtResource("1_xga5a")
+oneshot = false

@@ -93,10 +93,17 @@ func verify_selection(selection : TerminalSelection) -> bool:
 	
 	return isValid
 
-func _interacted() -> void:
-	super()
+func _interacted(object : Player) -> void:
+	if disabled:
+		return
+	super(object)
 	
 	var menuChild = menu.instantiate()
 	menuChild.parentObject = self
 	menuChild.sandbox = sandbox
+	menuChild.quit.connect(reset_player.bind(object))
 	GameManager.sceneCanvas.add_child.call_deferred(menuChild)
+	object.stateMachine.change_state(object.stateMachine.currentState, "static")
+
+func reset_player(player : Player) -> void:
+	player.stateMachine.change_state(player.stateMachine.currentState, player.stateMachine.initialState.name)

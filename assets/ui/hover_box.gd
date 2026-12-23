@@ -13,9 +13,8 @@ func _process(delta: float) -> void:
 	var getScreenSize : Vector2 = get_window().get_visible_rect().size
 	var getExtents : Vector2 = text.get_global_rect().size
 	var truePosition : Vector2
-	
 	truePosition = get_window().get_mouse_position() + boxOffset
-	position = truePosition
+	global_position = truePosition
 	if flipPosition:
 		position.x = truePosition.x - getExtents.x - boxOffset.x*2
 	

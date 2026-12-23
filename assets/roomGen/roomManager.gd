@@ -46,7 +46,7 @@ func _ready() -> void:
 	
 	RNG = GameManager.RNG
 	GameManager.roomManager = self
-	GameManager.vitalsChanged.connect(get_valid_zone_rooms)
+	GameManager.updated_vitals.connect(get_valid_zone_rooms)
 	spaceState = get_world_2d().direct_space_state
 	get_roomData()
 	get_valid_zone_rooms()

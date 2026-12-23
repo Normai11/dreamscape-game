@@ -32,3 +32,6 @@ Reroll
 %s Left.
 Extra Heart
 Lets you take an [color=green]additional hit[/color] from enemies.
+Toggle Sprint
+Pressing the SPRINT keybind now toggles sprinting in-game.[indent]*You still must hold SPRINT to go from a Slam into a Slide.
+Go back

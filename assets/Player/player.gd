@@ -12,7 +12,10 @@ signal usedAbility
 @onready var breakDetect : Area2D = $breakDetect
 @onready var interactRay : RayCast2D = $interactRay
 
+@export var canPause : bool = true
 @export var addGUI : bool = true
+@export var showDebug : bool = false
+@export var debugStats : Array[StringName]
 @export var gravity : float = 1785.0
 @export var invincibilityTime : float = 0.75
 @export var maxHits : int = 3
@@ -90,10 +93,10 @@ func _physics_process(delta: float) -> void:
 		if collider:
 			if collider is Interactable:
 				if Input.is_action_just_pressed("interact"):
-					collider._interacted()
+					collider._interacted(self)
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("pause") && !pauseCD:
+	if Input.is_action_just_pressed("pause") && !pauseCD && canPause:
 		GameManager.sceneCanvas.add_child(pauseMenu.instantiate())
 		pauseCD = true
 		return
@@ -119,8 +122,6 @@ func saferoom(safe : bool) -> void:
 		health = maxHits
 
 func debug_junk() -> void:
-	$debugSpeed.text = str(velocity) + "\ntrackstart : " + str($StateMachine/Crouch.trackStartTime > crouchTrackStartDur)
-	$debugRays.text = "[color=blue]breakRay : %s\n[color=cyan]interactRay : %s" % [breakDetect.monitoring, get_can_interact() && interactRay.is_colliding()]
 	$TextureRect.flip_h = (true if direction == -1 else false)
 
 func is_moving() -> bool:

@@ -6,10 +6,10 @@ var modAddons : Array[String]
 var dataName : String
 #@export var maxStack : int = 1
 @export var paused : bool = false
+@export var playerReference : Player
 
 var curStack : int = 1
 var validMods : Array[String]
-var playerReference : Player
 
 func _mod_reset() -> void:
 	print("%s reset" % dataName)

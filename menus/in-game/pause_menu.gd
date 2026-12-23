@@ -1,6 +1,8 @@
 extends Control
 
 @onready var modDisplay : PackedScene = preload("res://menus/in-game/pause_mod_display.tscn")
+@onready var settingsMenu : PackedScene = preload("res://menus/setting_menu.tscn")
+
 @onready var categoryEnemy : GridContainer = $Mods/enemy
 @onready var categoryUpgrade : GridContainer = $Mods/upgrade
 @onready var hoverBox : Control = $hoverBox
@@ -37,3 +39,12 @@ func _process(_delta: float) -> void:
 
 func _on_play_pressed() -> void:
 	kill_menu()
+
+func _on_settings_pressed() -> void:
+	var menu = settingsMenu.instantiate()
+	add_child(menu)
+
+func reload() -> void:
+	var loader = DataStore.loadingScreen.instantiate()
+	loader.set_load("res://teststage.tscn")
+	get_tree().change_scene_to_node(loader)

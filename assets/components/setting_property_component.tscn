@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dt0mbsbsj8qul"]
+
+[ext_resource type="Script" uid="uid://dpk7pykbxdb53" path="res://assets/components/setting_property_component.gd" id="1_a621n"]
+
+[node name="settingPropertyComponent" type="Node" unique_id=1396869511]
+script = ExtResource("1_a621n")
+oneshot = false

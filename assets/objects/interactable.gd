@@ -7,7 +7,7 @@ signal interacted
 
 var disabled : bool = false
 
-func _interacted() -> void:
+func _interacted(object : Player) -> void:
 	print("Object with prompt %s has been interacted!" % [interactPrompt])
 	if oneshot:
 		disable_object()

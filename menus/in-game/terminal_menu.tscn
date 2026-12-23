@@ -102,6 +102,6 @@ offset_bottom = 107.0
 text = "reroll selection"
 
 [connection signal="timeout" from="switchCooldown" to="." method="switch_shop"]
-[connection signal="pressed" from="debugKillMenu" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="debugKillMenu" to="." method="quit_menu"]
 [connection signal="pressed" from="confirm" to="." method="confirm_selection"]
 [connection signal="pressed" from="debugReroll" to="." method="reroll_selection"]

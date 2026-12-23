@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://celpqp34w3ang" path="res://assets/Player/stateNoclip.gd" id="10_imw2v"]
 [ext_resource type="Texture2D" uid="uid://dfredcsrpo4jo" path="res://placeholders/player_texturesRenderTest.png" id="12_ty0rd"]
 [ext_resource type="Script" uid="uid://cf0hmnpo146eq" path="res://assets/statusEffects/effectManager.gd" id="14_2p6bb"]
+[ext_resource type="Script" uid="uid://bhw05ny3l20sc" path="res://assets/Player/stateStatic.gd" id="14_w5o4a"]
 [ext_resource type="Texture2D" uid="uid://c4tcsmv8gsyps" path="res://terminalSelections/modifierAtlas.png" id="15_vh163"]
 [ext_resource type="Texture2D" uid="uid://bj2akvr3sosna" path="res://assets/statusEffects/statusAtlas.png" id="16_dsyla"]
 [ext_resource type="Script" uid="uid://dci2q6cchq312" path="res://assets/Player/move_component.gd" id="17_kl2ib"]
@@ -43,6 +44,8 @@ floor_constant_speed = true
 floor_max_angle = 1.3089969
 floor_snap_length = 48.0
 script = ExtResource("1_7gujn")
+showDebug = true
+debugStats = Array[StringName]([&"velocity", &"health", &"canPause", &"currentState", &"sprinting"])
 maxHits = 2
 movingStates = [NodePath("StateMachine/Move"), NodePath("StateMachine/Slide"), NodePath("StateMachine/Dash"), NodePath("StateMachine/dashJump")]
 interactionStates = [NodePath("StateMachine/Idle"), NodePath("StateMachine/Move"), NodePath("StateMachine/Crouch"), NodePath("StateMachine/dashJump"), NodePath("StateMachine/Bonk"), NodePath("StateMachine/NOCLIP")]
@@ -57,46 +60,6 @@ offset_right = 22.0
 offset_bottom = 45.399994
 texture = ExtResource("12_ty0rd")
 expand_mode = 1
-
-[node name="debugState" type="Label" parent="." unique_id=1599481162]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = -123.0
-offset_right = 324.0
-offset_bottom = -100.0
-grow_horizontal = 2
-grow_vertical = 2
-vertical_alignment = 1
-
-[node name="debugSpeed" type="Label" parent="." unique_id=2095928790]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = -92.0
-offset_right = 324.0
-offset_bottom = -69.0
-grow_horizontal = 2
-grow_vertical = 2
-vertical_alignment = 1
-
-[node name="debugRays" type="RichTextLabel" parent="." unique_id=1156499512]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = -175.0
-offset_right = 324.0
-offset_bottom = -121.0
-grow_horizontal = 2
-grow_vertical = 2
-bbcode_enabled = true
-vertical_alignment = 1
 
 [node name="Crouch" type="CollisionShape2D" parent="." unique_id=1233785737]
 position = Vector2(0, 19)
@@ -123,10 +86,9 @@ z_index = -3
 shape = SubResource("RectangleShape2D_fc3n8")
 debug_color = Color(0.6249387, 0, 0.8509804, 0.41960785)
 
-[node name="StateMachine" type="Node" parent="." unique_id=1424011280 node_paths=PackedStringArray("initialState", "debugLabel")]
+[node name="StateMachine" type="Node" parent="." unique_id=1424011280 node_paths=PackedStringArray("initialState")]
 script = ExtResource("2_hvr4l")
 initialState = NodePath("Idle")
-debugLabel = NodePath("../debugState")
 metadata/_custom_type_script = "uid://n5d37j8s8rhm"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1241455249]
@@ -166,6 +128,10 @@ metadata/_custom_type_script = "uid://bpw16dd11n7qd"
 
 [node name="NOCLIP" type="Node" parent="StateMachine" unique_id=1131978549]
 script = ExtResource("10_imw2v")
+metadata/_custom_type_script = "uid://bpw16dd11n7qd"
+
+[node name="Static" type="Node" parent="StateMachine" unique_id=1332251084]
+script = ExtResource("14_w5o4a")
 metadata/_custom_type_script = "uid://bpw16dd11n7qd"
 
 [node name="EffectManager" type="Node" parent="." unique_id=1998018567]

@@ -18,10 +18,10 @@ func _ready() -> void:
 	doorTamper.canBreak = false
 	set_door_properties()
 
-func _interacted() -> void:
+func _interacted(object : Player) -> void:
 	if disabled:
 		return
-	super()
+	super(object)
 	
 	match doorType:
 		doorTypes.NORMAL:

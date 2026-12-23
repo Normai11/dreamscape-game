@@ -2,13 +2,16 @@ extends Control
 
 @onready var statusVisual : PackedScene = preload("res://assets/statusEffects/effectDisplay.tscn")
 @onready var statusContainer : HBoxContainer = $Statuses
+@onready var debugLabel : Label = $debugStats
 
 @export var playerReference : Player
+@export var debug : bool = false
 @export var addedStatusVisuals : Array[TextureRect] = []
 
 func _ready() -> void:
 	if playerReference:
 		playerReference.effectManager.effectsChanged.connect(get_status_effects)
+		debug = playerReference.showDebug
 
 func _process(delta: float) -> void:
 	$Label.text = str(roundi(abs(GameManager.curTimer)))
@@ -17,6 +20,17 @@ func _process(delta: float) -> void:
 		$Label.modulate = Color.RED
 	else:
 		$Label.modulate = Color.WHITE
+	if debug:
+		var string : String = ""
+		for stat in playerReference.debugStats:
+			var getProp = playerReference.get(stat)
+			var getPropState = playerReference.stateMachine.get(stat)
+			if getProp:
+				string += "\n %s : %s" % [stat, getProp]
+			elif getPropState:
+				string += "\n %s : %s" % [stat, getPropState]
+		
+		debugLabel.text = string
 
 func get_status_effects() -> void:
 	if addedStatusVisuals:

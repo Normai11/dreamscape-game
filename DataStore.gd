@@ -3,6 +3,8 @@ extends Node
 const savePath : String = "user://saveData.gdsave"
 const cfgPath : String = "user://settings.cfg"
 
+@onready var loadingScreen : PackedScene = preload("res://menus/loading_screen.tscn")
+
 @export var runData : Dictionary = {
 	"exists" : false,
 	"zone" : 0,
@@ -11,7 +13,7 @@ const cfgPath : String = "user://settings.cfg"
 }
 @export var cfgData : Dictionary = {
 	"lang" : "EN",
-	"toggleSprint" : true
+	"toggleSprint" : false
 }
 
 @export var curLanguage : int = 0

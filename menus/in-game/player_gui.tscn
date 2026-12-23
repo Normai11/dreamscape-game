@@ -11,6 +11,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vwao8")
 
+[node name="debugStats" type="Label" parent="." unique_id=322184975]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="Statuses" type="HBoxContainer" parent="." unique_id=2096627212]
 layout_mode = 1
 anchors_preset = 7

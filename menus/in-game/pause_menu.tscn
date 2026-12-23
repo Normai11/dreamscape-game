@@ -58,6 +58,22 @@ offset_right = 212.0
 offset_bottom = 302.0
 text = "continue"
 
+[node name="Settings" type="Button" parent="Selections" unique_id=1405532020]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 375.0
+offset_right = 212.0
+offset_bottom = 434.0
+text = "setting"
+
+[node name="DEBUGreload" type="Button" parent="Selections" unique_id=1296503249]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 485.0
+offset_right = 212.0
+offset_bottom = 544.0
+text = "reload"
+
 [node name="hoverBox" parent="." unique_id=423209973 instance=ExtResource("2_abel4")]
 z_index = 3
 layout_mode = 1
@@ -67,3 +83,5 @@ offset_right = -137.0
 offset_bottom = -32.0
 
 [connection signal="pressed" from="Selections/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Selections/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Selections/DEBUGreload" to="." method="reload"]
