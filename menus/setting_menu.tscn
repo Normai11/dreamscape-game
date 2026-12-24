@@ -18,6 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7fhkm")
 buttonArray = [NodePath("Tabber/Gameplay/sprint"), NodePath("Return")]
+keybindList = Array[StringName]([&"moveLeft", &"moveRight", &"jump", &"crouch", &"sprint", &"ability", &"interact", &"closeHexWindow", &"pause"])
 
 [node name="Tabber" type="TabContainer" parent="." unique_id=360691183]
 layout_mode = 1
@@ -27,9 +28,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/side_margin = 55
-current_tab = 0
+theme_override_constants/tab_separation = 8
+current_tab = 1
 
 [node name="Gameplay" type="Control" parent="Tabber" unique_id=92457117]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -54,6 +57,33 @@ pathName = &"toggleSprint"
 [node name="hoverTextComponent" parent="Tabber/Gameplay/sprint" unique_id=685564457 instance=ExtResource("1_v2gno")]
 headerLine = 34
 descLine = 35
+
+[node name="Keybinds" type="Control" parent="Tabber" unique_id=838755015]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Scroller" type="ScrollContainer" parent="Tabber/Keybinds" unique_id=352801686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margins" type="MarginContainer" parent="Tabber/Keybinds/Scroller" unique_id=983050165]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="KeyList" type="VBoxContainer" parent="Tabber/Keybinds/Scroller/Margins" unique_id=42128180]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
 
 [node name="Return" type="Button" parent="." unique_id=680859624]
 layout_mode = 0

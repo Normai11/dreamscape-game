@@ -1,12 +1,24 @@
 extends Control
 
+@onready var remapButton : PackedScene = preload("res://menus/settings_remap_button.tscn")
 @onready var hoverBox : Control = $hoverBox
+@onready var keybindContainer : VBoxContainer = $Tabber/Keybinds/Scroller/Margins/KeyList
+@onready var lang = DataStore.languageLines
 
 @export var buttonArray : Array[BaseButton]
+@export var keybindList : Array[StringName]
 
 func _ready() -> void:
-	var lang = DataStore.languageLines
-	
+	setup_setting_buttons()
+	setup_keybinds()
+
+func setup_keybinds() -> void:
+	for action in keybindList:
+		var remapper : RemapButton = remapButton.instantiate()
+		remapper.action = action
+		keybindContainer.add_child(remapper)
+
+func setup_setting_buttons() -> void:
 	for setting in buttonArray:
 		var findProperty = setting.find_child("settingPropertyComponent")
 		var findText = setting.find_child("hoverTextComponent")
@@ -32,5 +44,10 @@ func toggle_button(button : BaseButton) -> void:
 func toggle_sprint(toggled_on: bool) -> void:
 	DataStore.cfgData["toggleSprint"] = toggled_on
 
+func save_keybinds() -> void:
+	for bind in keybindContainer.get_children():
+		DataStore.cfgData["keybinds"][bind.action] = InputMap.action_get_events(bind.action)[0].as_text()
+
 func _on_return_pressed() -> void:
+	save_keybinds()
 	queue_free()

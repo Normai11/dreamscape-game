@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dhx2y8rfffit1"]
+
+[ext_resource type="Script" uid="uid://d2kcir7uy1l0k" path="res://menus/settings_remap_button.gd" id="1_qumhc"]
+
+[node name="RemapButton" type="Control" unique_id=1918622617]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -628.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_qumhc")
+
+[node name="Action" type="Label" parent="." unique_id=942766949]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_vertical = 2
+text = "Action"
+
+[node name="Mapper" type="Button" parent="." unique_id=1138390997]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+toggle_mode = true
+text = "Remap"
+
+[connection signal="toggled" from="Mapper" to="." method="trigger_map"]
