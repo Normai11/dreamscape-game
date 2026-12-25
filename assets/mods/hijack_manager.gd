@@ -10,6 +10,7 @@ var realAppearRange : Vector2i
 
 func _mod_reset() -> void:
 	var getRoomManager = get_tree().current_scene.find_child("roomManager")
+	
 	if getRoomManager:
 		roomManager = getRoomManager
 		roomManager.generated.connect(spawn_hijacks)
@@ -18,6 +19,11 @@ func _mod_reset() -> void:
 		printerr("RoomManager not found! Freeing Hijack")
 	
 	realAppearRange = appearRange - (Vector2i.ONE * roundi((curStack - 1) * stackMultiplier))
+
+func _mod_cleanup() -> void:
+	if roomManager:
+		roomManager.generated.disconnect(spawn_hijacks)
+	super()
 
 func spawn_hijacks() -> void:
 	var roomSet : Array[Room] = roomManager.instantiatedRoomList.duplicate()

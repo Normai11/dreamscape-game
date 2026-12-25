@@ -42,7 +42,10 @@ func _mod_reset() -> void:
 	kill_beams()
 
 func _mod_cleanup() -> void:
-	_mod_reset()
+	#_mod_reset()
+	if !firedBeams.is_empty():
+		for firedBeam in firedBeams:
+			firedBeam.queue_free()
 	super()
 
 func _ready() -> void:

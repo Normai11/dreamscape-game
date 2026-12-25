@@ -227,7 +227,7 @@ func get_roomData() -> void:
 func get_valid_zone_rooms() -> void:
 	if roomData.values():
 		for data in roomData:
-			if data.zoneRestriction <= GameManager.gameZone:
+			if data.zoneRestriction <= DataStore.runData["zone"]:
 				validZoneRooms.append(data)
 				validRoomWeights.append(data.generationChance)
 

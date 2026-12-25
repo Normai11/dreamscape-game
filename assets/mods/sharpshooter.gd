@@ -29,9 +29,9 @@ func _mod_reset() -> void:
 	curState = 0
 	clean_frames()
 
-func _saferoom(entered : bool) -> void:
-	super(entered)
+func _mod_cleanup() -> void:
 	clean_frames()
+	super()
 
 func _ready() -> void:
 	_mod_reset()

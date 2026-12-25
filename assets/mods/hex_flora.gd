@@ -10,6 +10,7 @@ extends Control
 @export var lingerTime : float = 5.0
 @export var moveRequirement : float = 0.715
 
+var effect : StatusEffect
 var curState : int = 0
 var curTimer : float = 0.0
 var moveTime : float = 0.0
@@ -19,10 +20,12 @@ func _ready() -> void:
 	modulate.a = 0.57
 	textureOrigin = texture.position
 
+func cleanup() -> void:
+	if effect:
+		effect.expire_effect()
+	queue_free()
+
 func _process(delta: float) -> void:
-	if GameManager.isSaferoom:
-		queue_free()
-	
 	curTimer += delta
 	if playerReference.is_moving():
 		moveTime += delta

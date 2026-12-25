@@ -21,12 +21,5 @@ func _mod_cleanup() -> void:
 	print("cleaned up %s" % dataName)
 	queue_free()
 
-func _saferoom(entered : bool) -> void:
-	if entered:
-		paused = true
-	else:
-		_mod_reset()
-		paused = false
-
 func _process(delta: float) -> void:
 	paused = GameManager.isSaferoom

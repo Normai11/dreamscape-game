@@ -140,5 +140,4 @@ func reroll_selection() -> void:
 
 func quit_menu() -> void:
 	quit.emit()
-	GameManager.refresh_mods()
 	queue_free()

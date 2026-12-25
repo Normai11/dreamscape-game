@@ -18,10 +18,6 @@ var windowChildren : Array[HexWindow] = []
 
 func _mod_reset() -> void:
 	super()
-	if !windowChildren.is_empty():
-		for child in windowChildren:
-			child.close()
-		windowChildren.clear()
 	realAppearInterval = appearInterval - ((curStack - 1) * stackMultiplier)
 	if GameManager.gameMods.has("hexBounce"):
 		realAppearInterval += stackMultiplier*2
@@ -31,11 +27,10 @@ func _mod_reset() -> void:
 	hexState = 0
 
 func _mod_cleanup() -> void:
-	_mod_reset()
+	clear_windows()
 	super()
 
-func _saferoom(entered : bool) -> void:
-	super(entered)
+func clear_windows():
 	if !windowChildren.is_empty():
 		for child in windowChildren:
 			child.close()
@@ -87,9 +82,7 @@ func _process(delta: float) -> void:
 					else:
 						playerReference.damage_player()
 					
-					for child in windowChildren:
-						child.close()
-					windowChildren.clear()
+					clear_windows()
 
 func spawn_window(flora : bool = false) -> void:
 	var instance : HexWindow = window.instantiate()
